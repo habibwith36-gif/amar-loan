@@ -422,6 +422,14 @@
   .dash-box p{margin:0;color:var(--text-2);font-weight:600;font-size:14.5px;text-align:center}
   .dash-box .txn-row{display:flex;justify-content:space-between;gap:12px;font-size:14.5px;padding:4px 0;align-items:baseline}
   .dash-box .txn-row span{color:var(--text-2);font-weight:500}
+  .txn-thead,.txn-trow{display:grid;grid-template-columns:78px minmax(0,1fr) auto auto;gap:8px;align-items:center}
+  .txn-thead{font-size:13px;color:var(--muted);font-weight:700;padding-bottom:9px;border-bottom:1px solid var(--line)}
+  .txn-trow{padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .txn-trow:last-child{border-bottom:0;padding-bottom:2px}
+  .txn-trow .t-date{color:var(--text-2);font-weight:600;font-size:13px;white-space:nowrap}
+  .txn-trow .t-desc{font-weight:600}
+  .txn-trow .t-amt{font-weight:800;font-family:"Noto Serif Bengali",serif;white-space:nowrap}
+  @media(max-width:400px){.txn-thead,.txn-trow{grid-template-columns:66px minmax(0,1fr) auto auto;gap:6px}.txn-trow .t-date{font-size:12px}}
   .support-fab{position:fixed;right:16px;bottom:92px;z-index:65;width:56px;height:56px;border-radius:50%;background:#31536e;color:#fff;display:grid;place-items:center;box-shadow:0 8px 22px rgba(18,49,74,.35);text-decoration:none}
   html[data-theme="dark"] .support-fab{background:#0d9e4a}
   .support-fab:active{transform:scale(.95)}
@@ -630,6 +638,55 @@
   .contact-btns .btn{flex-direction:column;gap:6px;font-size:13.5px;padding:13px 6px;text-align:center}
   button.btn-care{font-family:inherit;cursor:pointer}
   .support-fab{border:0;font-family:inherit}
+
+  /* ===== Admin dashboard ===== */
+  .admin-link{display:block;text-align:center;margin-top:14px;background:none;border:0;width:100%;font-family:inherit;font-size:15px;font-weight:700;color:var(--accent);cursor:pointer;padding:8px}
+  .admin-link:active{opacity:.7}
+  .admin-overlay{position:fixed;inset:0;background:var(--app-bg);z-index:310;display:none;overflow-y:auto}
+  .admin-overlay.on{display:block}
+  .admin-in{max-width:760px;margin:0 auto;padding:18px 16px 70px}
+  .admin-login-card{max-width:440px;margin:8vh auto 0;background:var(--card);border-radius:20px;box-shadow:var(--shadow);padding:30px 26px}
+  .admin-login-card h3{font-family:"Noto Serif Bengali",serif;margin:0;font-size:21px;font-weight:800;text-align:center}
+  .admin-login-card .sub{text-align:center;color:var(--text-2);margin:8px 0 20px;font-size:14.5px;line-height:1.6}
+  .admin-stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:16px}
+  @media(max-width:640px){.admin-stats{grid-template-columns:repeat(2,1fr)}}
+  .admin-stat{background:var(--card);border-radius:14px;box-shadow:var(--shadow-sm);padding:14px 12px;text-align:center}
+  .admin-stat small{display:block;color:var(--text-2);font-weight:600;font-size:12.5px;line-height:1.4}
+  .admin-stat strong{display:block;font-size:19px;margin-top:6px;font-family:"Noto Serif Bengali",serif}
+  .admin-filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 14px}
+  .admin-filter{border:1.5px solid var(--line);background:var(--card);color:var(--text-2);border-radius:99px;padding:9px 18px;font-family:inherit;font-weight:700;font-size:14.5px;cursor:pointer}
+  .admin-filter.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+  html[data-theme="dark"] .admin-filter.active{background:#0d9e4a;border-color:#0d9e4a}
+  .admin-app-card{width:100%;background:var(--card);border:1.5px solid var(--line);border-radius:16px;box-shadow:var(--shadow-sm);padding:15px 16px;margin-bottom:11px;text-align:left;font-family:inherit;color:var(--text);cursor:pointer;display:block}
+  .admin-app-card:active{transform:scale(.99)}
+  .admin-app-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+  .admin-app-top b{font-size:16px;font-family:"Noto Serif Bengali",serif}
+  .admin-app-top small{display:block;color:var(--muted);font-weight:600;margin-top:2px;font-size:13px}
+  .admin-app-meta{display:flex;justify-content:space-between;gap:10px;margin-top:9px;font-size:14px;color:var(--text-2);font-weight:600;flex-wrap:wrap}
+  .admin-app-meta b{color:var(--text);font-family:"Noto Serif Bengali",serif}
+  .status-pending{background:#fdf3e0;color:#9a6a00;border-color:#ecd9a0}
+  html[data-theme="dark"] .status-pending{background:#33301c;color:#f5d67a;border-color:#5c5327}
+  .status-approved{background:#e2f7ea;color:#0a7a38;border-color:#a9e4c0}
+  html[data-theme="dark"] .status-approved{background:#173d2a;color:#7fe6a8;border-color:#2c5c47}
+  .status-rejected{background:#fdecec;color:#b02a2a;border-color:#f3b8b8}
+  html[data-theme="dark"] .status-rejected{background:#3d1f1f;color:#f3a3a3;border-color:#6b3232}
+  .admin-img-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+  @media(max-width:480px){.admin-img-grid{grid-template-columns:1fr}}
+  .admin-img-box{background:var(--bg-soft);border:1.5px solid var(--line);border-radius:14px;padding:10px;text-align:center}
+  .admin-img-box b{display:block;font-size:14px;margin-bottom:8px}
+  .admin-img-box img{width:100%;height:150px;object-fit:cover;border-radius:10px;cursor:zoom-in;display:block}
+  .admin-img-box .no-img{height:150px;display:grid;place-items:center;color:var(--muted);font-weight:600;font-size:13.5px;padding:0 10px;line-height:1.5}
+  .admin-actions{display:flex;gap:12px;margin-top:20px}
+  .admin-actions .btn{flex:1;padding:15px 10px;font-size:16.5px;border-radius:14px}
+  .btn-reject{background:#e5322d;color:#fff;box-shadow:0 6px 16px rgba(229,50,45,.3)}
+  .reject-box{margin-top:16px;background:#fdecec;border:1.5px solid #f0a3a3;border-radius:14px;padding:16px}
+  html[data-theme="dark"] .reject-box{background:#3d1f1f;border-color:#6b3232}
+  .reject-box textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;font:inherit;font-size:15px;background:var(--card);color:var(--text);min-height:74px;resize:vertical}
+  .lightbox{position:fixed;inset:0;background:rgba(5,15,22,.92);z-index:400;display:none;place-items:center;padding:18px}
+  .lightbox.on{display:grid}
+  .lightbox img{max-width:100%;max-height:86vh;border-radius:12px;object-fit:contain}
+  .lightbox .lb-close{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#122a3d;font-size:19px;cursor:pointer}
+  .lightbox .lb-cap{position:absolute;bottom:20px;left:0;right:0;text-align:center;color:#fff;font-weight:700;font-size:15.5px;padding:0 16px}
 </style>
 </head>
 <body>
@@ -790,6 +847,7 @@
       <label class="agree"><input type="checkbox" id="agree"> <span>আমি শর্তাবলী এবং গোপনীয়তা নীতিমালার সাথে একমত।</span></label>
       <button type="submit" class="btn btn-green" style="width:100%;padding:14px">একাউন্ট তৈরি করুন ও এগিয়ে যান</button>
       <p class="switch">ইতিমধ্যে একাউন্ট আছে? <a id="showLogin">লগইন করুন</a></p>
+      <button type="button" class="admin-link js-admin-open">🛡️ অ্যাডমিন লগইন</button>
     </form>
 
     <form id="loginForm" class="hidden" novalidate>
@@ -806,6 +864,7 @@
       </div>
       <button type="submit" class="btn btn-green" style="width:100%;padding:14px">লগইন করুন</button>
       <p class="switch">একাউন্ট নেই? <a id="showRegister">রেজিস্ট্রেশন করুন</a></p>
+      <button type="button" class="admin-link js-admin-open">🛡️ অ্যাডমিন লগইন</button>
     </form>
   </div>
 </section>
@@ -1042,6 +1101,10 @@
               </div>
               <p id="payDemoNote" style="margin:10px 0 0;font-size:13px;color:var(--muted);font-weight:600">এটি একটি ডেমো সাইট — এই নম্বরটি শুধু দেখানোর জন্য, আসল টাকা পাঠাবেন না।</p>
               <div class="pay-field-row">
+                <label class="fld-lbl" for="senderNumber" style="margin:6px 0 0">প্রেরক নম্বর<br><span style="font-weight:600;color:var(--muted);font-size:13.5px">(যে নম্বর থেকে টাকা পাঠিয়েছেন)</span></label>
+                <input class="trx-input" id="senderNumber" type="tel" inputmode="numeric" maxlength="11" placeholder="01XXXXXXXXX" autocomplete="tel" style="text-transform:none;letter-spacing:.02em">
+              </div>
+              <div class="pay-field-row">
                 <label class="fld-lbl" for="trxId" style="margin:6px 0 0">ট্রানজেকশন আইডি<br><span style="font-weight:600;color:var(--muted);font-size:13.5px">(TrxID)</span></label>
                 <div class="trx-wrap">
                   <input class="trx-input" id="trxId" type="text" maxlength="25" placeholder="ইংরেজিতে লিখুন (সর্বোচ্চ ২৫ অক্ষর)" autocomplete="off">
@@ -1092,7 +1155,7 @@
             <h3 id="laType">—</h3>
             <small>আবেদন আইডি: <span id="laAppId">—</span></small>
           </div>
-          <span class="status-badge" style="margin-left:auto">● চলমান</span>
+          <span class="status-badge status-approved" style="margin-left:auto">অনুমোদিত</span>
         </div>
         <div class="prow"><span>ব্যাংক / মাধ্যম</span><b id="laBank">—</b></div>
         <div class="prow"><span>লোনের পরিমাণ</span><b id="laAmount">—</b></div>
@@ -1103,6 +1166,7 @@
         <div class="prow"><span>মোট পরিশোধযোগ্য</span><b id="laTotal">—</b></div>
         <button class="btn btn-green" data-nav="withdraw" style="width:100%;margin-top:16px;padding:13px">টাকা উত্তোলন করুন</button>
       </div>
+      <div id="myAppsList"></div>
       <div id="wdLoansWrap" class="hidden">
         <h3 class="sec-h">উত্তোলনের অনুরোধসমূহ</h3>
         <div class="wd-list" id="wdListLoans"></div>
@@ -1281,6 +1345,7 @@
         <button id="drawerStatement"><span class="dm-ic">⬇️</span>ডকুমেন্টস ও স্টেটমেন্ট<span class="dm-arrow">›</span></button>
         <button data-nav="apply"><span class="dm-ic">🧮</span>লোন ক্যালকুলেটর<span class="dm-arrow">›</span></button>
         <button data-nav="settings"><span class="dm-ic">⚙️</span>সেটিংস ও নিরাপত্তা<span class="dm-arrow">›</span></button>
+        <button class="js-admin-open"><span class="dm-ic">🛡️</span>অ্যাডমিন ড্যাশবোর্ড<span class="dm-arrow">›</span></button>
         <button id="drawerCare"><span class="dm-ic">🎧</span>গ্রাহক সেবা ও সমর্থন<span class="dm-arrow">›</span></button>
         <button id="drawerTerms"><span class="dm-ic">ℹ️</span>শর্তাবলী ও নীতিমালা<span class="dm-arrow">›</span></button>
         <button id="drawerLicense"><span class="dm-ic">🖼️</span>আমাদের লাইসেন্স ও সরকারি গ্যালারি<span class="dm-arrow">›</span></button>
@@ -1291,6 +1356,121 @@
     </div>
   </aside>
 </div><!-- /appWrap -->
+
+<!-- Admin overlay -->
+<div class="admin-overlay" id="adminOverlay" role="dialog" aria-label="অ্যাডমিন ড্যাশবোর্ড">
+  <div class="admin-in">
+    <!-- Admin login -->
+    <div id="adminLoginView">
+      <div class="terms-head">
+        <button class="back-arrow" id="adminLoginBack" aria-label="পেছনে যান"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <h2>অ্যাডমিন লগইন</h2>
+      </div>
+      <div class="admin-login-card">
+        <h3>🛡️ অ্যাডমিন ড্যাশবোর্ড</h3>
+        <p class="sub">আবেদন যাচাই, অনুমোদন ও বাতিল করতে অ্যাডমিন পাসওয়ার্ড দিয়ে লগইন করুন।</p>
+        <div class="form-msg" id="adminMsg"></div>
+        <div class="field">
+          <label for="adminPass">অ্যাডমিন পাসওয়ার্ড</label>
+          <div class="pw-wrap"><input id="adminPass" type="password" placeholder="পাসওয়ার্ড লিখুন" autocomplete="current-password"><button type="button" class="eye-btn" data-for="adminPass" aria-label="পাসওয়ার্ড দেখুন"></button></div>
+        </div>
+        <button type="button" class="btn btn-green" id="adminLoginBtn" style="width:100%;padding:14px">লগইন করুন</button>
+      </div>
+    </div>
+
+    <!-- Admin dashboard -->
+    <div id="adminDashView" class="hidden">
+      <div class="terms-head">
+        <button class="back-arrow" id="adminDashBack" aria-label="পেছনে যান"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <h2 style="flex:1">অ্যাডমিন ড্যাশবোর্ড</h2>
+        <button type="button" class="btn btn-back" id="adminLogoutBtn" style="padding:9px 16px;font-size:14px">লগআউট</button>
+      </div>
+      <div class="admin-stats">
+        <div class="admin-stat"><small>মোট আবেদন</small><strong id="adStatTotal">০</strong></div>
+        <div class="admin-stat"><small>অপেক্ষমাণ</small><strong id="adStatPending">০</strong></div>
+        <div class="admin-stat"><small>অনুমোদিত</small><strong id="adStatApproved">০</strong></div>
+        <div class="admin-stat"><small>বাতিল</small><strong id="adStatRejected">০</strong></div>
+        <div class="admin-stat"><small>মোট লোনের টাকা</small><strong id="adStatAmount">৳০</strong></div>
+      </div>
+      <div class="admin-filters" id="adminFilters">
+        <button type="button" class="admin-filter active" data-afilter="all">সব</button>
+        <button type="button" class="admin-filter" data-afilter="pending">অপেক্ষমাণ</button>
+        <button type="button" class="admin-filter" data-afilter="approved">অনুমোদিত</button>
+        <button type="button" class="admin-filter" data-afilter="rejected">বাতিল</button>
+      </div>
+      <div id="adminList"></div>
+      <div class="empty-state hidden" id="adminEmpty">
+        <div class="e-ic"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18M7 15h4"/></svg></div>
+        <h3>কোনো আবেদন নেই</h3>
+        <p id="adminEmptyText">এখনো কোনো লোন আবেদন জমা পড়েনি। কেউ আবেদন করলে এখানে দেখা যাবে।</p>
+      </div>
+    </div>
+
+    <!-- Admin detail -->
+    <div id="adminDetailView" class="hidden">
+      <div class="terms-head">
+        <button class="back-arrow" id="adminDetailBack" aria-label="তালিকায় ফিরুন"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <h2>আবেদনের বিস্তারিত</h2>
+      </div>
+      <div class="profile-card">
+        <div class="profile-top">
+          <div>
+            <h3 id="adName">—</h3>
+            <small>আবেদন আইডি: <span id="adAppId">—</span></small>
+          </div>
+          <span class="status-badge" id="adStatusBadge" style="margin-left:auto">—</span>
+        </div>
+        <div class="prow"><span>মোবাইল নম্বর (ইউজার আইডি)</span><b id="adMobile">—</b></div>
+        <div class="prow"><span>পেশা</span><b id="adJob">—</b></div>
+        <div class="prow"><span>লোনের ধরন</span><b id="adType">—</b></div>
+        <div class="prow"><span>ব্যাংক / মাধ্যম</span><b id="adBank">—</b></div>
+        <div class="prow"><span>লোনের পরিমাণ</span><b id="adAmount">—</b></div>
+        <div class="prow"><span>মেয়াদ</span><b id="adTerm">—</b></div>
+        <div class="prow"><span>জামানত ফি (১০%)</span><b id="adFee">—</b></div>
+        <div class="prow"><span>মাসিক কিস্তি</span><b id="adEmi">—</b></div>
+        <div class="prow"><span>মোট পরিশোধযোগ্য</span><b id="adTotal">—</b></div>
+        <div class="prow"><span>আবেদনের তারিখ</span><b id="adDate">—</b></div>
+      </div>
+      <div class="profile-card" style="margin-top:16px">
+        <div class="card-head"><h3>পেমেন্টের তথ্য (ধাপ ৩)</h3></div>
+        <div class="prow"><span>পেমেন্ট মাধ্যম</span><b id="adPayMethod">—</b></div>
+        <div class="prow"><span>প্রেরক বিকাশ/নগদ নম্বর</span><b id="adSender">—</b></div>
+        <div class="prow"><span>TrxID</span><b id="adTrx">—</b></div>
+      </div>
+      <div class="profile-card" style="margin-top:16px">
+        <div class="card-head"><h3>আপলোড করা ছবি</h3></div>
+        <p style="margin:0 0 6px;color:var(--text-2);font-size:13.5px;font-weight:600">যেকোনো ছবিতে ক্লিক করলে বড় করে দেখা যাবে।</p>
+        <div class="admin-img-grid">
+          <div class="admin-img-box"><b>NID — সামনের অংশ</b><span data-adimg="front"></span></div>
+          <div class="admin-img-box"><b>NID — পেছনের অংশ</b><span data-adimg="back"></span></div>
+          <div class="admin-img-box"><b>আবেদনকারীর সেলফি</b><span data-adimg="selfie"></span></div>
+          <div class="admin-img-box"><b>পেমেন্টের স্ক্রিনশট</b><span data-adimg="shot"></span></div>
+        </div>
+      </div>
+      <div class="reject-box hidden" id="adRejectBox">
+        <label class="fld-lbl" for="adRejectReason">বাতিলের কারণ লিখুন</label>
+        <textarea id="adRejectReason" placeholder="যেমন: TrxID মেলেনি / NID-এর ছবি অস্পষ্ট"></textarea>
+        <div class="form-msg" id="adRejectMsg" style="margin-top:10px"></div>
+        <div class="admin-actions" style="margin-top:12px">
+          <button type="button" class="btn btn-back" id="adRejectCancel">ফিরে যান</button>
+          <button type="button" class="btn btn-reject" id="adRejectConfirm">বাতিল নিশ্চিত করুন</button>
+        </div>
+      </div>
+      <div class="form-msg" id="adDoneMsg" style="margin-top:16px"></div>
+      <div class="admin-actions" id="adActionRow">
+        <button type="button" class="btn btn-green" id="adApproveBtn">✓ অনুমোদন করুন</button>
+        <button type="button" class="btn btn-reject" id="adRejectBtn">✕ বাতিল করুন</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Image lightbox -->
+<div class="lightbox" id="imgLightbox" role="dialog" aria-label="বড় ছবি">
+  <button type="button" class="lb-close" id="lbClose" aria-label="বন্ধ করুন">✕</button>
+  <img id="lbImg" alt="বড় করে দেখানো ছবি">
+  <div class="lb-cap" id="lbCap"></div>
+</div>
 
 <!-- Terms overlay -->
 <div class="terms-overlay" id="termsOverlay" role="dialog" aria-label="শর্তাবলী ও নীতিমালা">
@@ -1502,7 +1682,8 @@
     user: null,
     type: 'personal', bank: 'bkash', amount: 10000, months: 6, step: 1,
     docs: { front:null, back:null, selfie:null },
-    payMethod: null, shot: null, balanceShown: false,
+    docData: { front:null, back:null, selfie:null }, shotData: null,
+    payMethod: null, shot: null, balanceShown: false, myApps: [],
     balance: 0, activeLoan: null, appId: null, failedShot: null, verifying: false, withdrawals: [], wdMethod: 'bkash'
   };
 
@@ -1717,6 +1898,7 @@
   }
   function rejectUpload(box, key, input){
     app.docs[key] = null;
+    app.docData[key] = null;
     box.classList.remove('done');
     box.classList.add('invalid');
     restoreUploadHint(box, key);
@@ -1790,7 +1972,19 @@
           // near-square images (screenshots, other photos) do not pass.
           valid = !shotName && ratio >= 1.2 && ratio <= 2.2;
         }
-        if (valid) acceptUpload(box, key, f, url);
+        if (valid){
+          // Keep a downsized copy of the image so the application record
+          // (with photos) can be stored for the admin dashboard.
+          try {
+            var maxD = 900, sc = Math.min(1, maxD / Math.max(img.naturalWidth, img.naturalHeight));
+            var cv = document.createElement('canvas');
+            cv.width = Math.max(1, Math.round(img.naturalWidth * sc));
+            cv.height = Math.max(1, Math.round(img.naturalHeight * sc));
+            cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+            app.docData[key] = cv.toDataURL('image/jpeg', 0.82);
+          } catch(e){ app.docData[key] = null; }
+          acceptUpload(box, key, f, url);
+        }
         else { URL.revokeObjectURL(url); rejectUpload(box, key, input); }
       };
       img.onerror = function(){ URL.revokeObjectURL(url); rejectUpload(box, key, input); };
@@ -1854,10 +2048,18 @@
     if (navigator.clipboard && navigator.clipboard.readText) navigator.clipboard.readText().then(apply, function(){ input.focus(); });
     else input.focus();
   });
+  function senderNum(){
+    var el = $('#senderNumber');
+    return el ? enDigits(el.value.trim()) : '';
+  }
   function updateConfirmBtn(){
-    var ok = $('#trxId').value.trim().length > 0 && !!app.shot;
+    var ok = $('#trxId').value.trim().length > 0 && !!app.shot && /^01[0-9]{9}$/.test(senderNum());
     $('#confirmPayBtn').disabled = !ok;
   }
+  $('#senderNumber').addEventListener('input', function(){
+    this.value = enDigits(this.value).replace(/[^0-9]/g, '').slice(0, 11);
+    updateConfirmBtn();
+  });
   $('#trxId').addEventListener('input', function(){
     this.value = this.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
     updateConfirmBtn();
@@ -1867,6 +2069,26 @@
     var f = this.files && this.files[0];
     if (!f) return;
     app.shot = f.name;
+    app.shotData = null;
+    // Keep a downsized copy of the screenshot for the admin dashboard.
+    if (f.type && f.type.indexOf('image/') === 0){
+      var rd = new FileReader();
+      rd.onload = function(){
+        var im = new Image();
+        im.onload = function(){
+          try {
+            var maxD = 900, sc = Math.min(1, maxD / Math.max(im.width, im.height));
+            var cv = document.createElement('canvas');
+            cv.width = Math.max(1, Math.round(im.width * sc));
+            cv.height = Math.max(1, Math.round(im.height * sc));
+            cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height);
+            app.shotData = cv.toDataURL('image/jpeg', 0.82);
+          } catch(e){ app.shotData = null; }
+        };
+        im.src = rd.result;
+      };
+      rd.readAsDataURL(f);
+    }
     var box = $('#boxShot');
     box.classList.add('done');
     var thumb = $('#shotThumb');
@@ -1905,7 +2127,7 @@
       'ইউজার আইডি: ' + (u.mobile || ''),
       'আবেদন আইডি: ' + ensureAppId(),
       'মাধ্যম: ' + (pm ? pm.short : ''),
-      'প্রেরক নম্বর: ' + (u.mobile || ''),
+      'প্রেরক নম্বর: ' + (senderNum() || (u.mobile || '')),
       'TrxID: ' + $('#trxId').value.trim().toUpperCase()
     ].join('\n');
     return 'https://wa.me/8801825724681?text=' + encodeURIComponent(msg);
@@ -1926,6 +2148,11 @@
         onPaymentSuccess();
       } else {
         app.failedShot = app.shot;
+        // Payment did not match: the submitted application stays
+        // "রিভিউতে আছে" in the transactions list and on the loans page.
+        upsertAppRecord('pending');
+        renderWithdrawals();
+        renderMyLoans();
         btn.disabled = false;
         refreshWaLink();
         var err = $('#payError');
@@ -1935,23 +2162,90 @@
     }, 1800);
   });
 
-  function onPaymentSuccess(){
-    var c = calc(), f = fee(), pm = app.payMethod;
-    app.activeLoan = {
+  /* ---------- Applications store (for the admin dashboard) ---------- */
+  function loadApplications(){ try { return JSON.parse(store.get('amarloan_applications') || '[]'); } catch(e){ return []; } }
+  function saveApplications(list){ try { store.set('amarloan_applications', JSON.stringify(list)); } catch(e){} }
+  function loadMyApps(){
+    if (!app.user){ app.myApps = []; return; }
+    app.myApps = loadApplications().filter(function(a){ return a.mobile === app.user.mobile; });
+  }
+  function fmtDateShort(ts){
+    var d = new Date(ts || Date.now());
+    return toBn(d.getDate()) + '/' + toBn(d.getMonth() + 1) + '/' + toBn(d.getFullYear());
+  }
+  /* User-facing application status badges:
+     pending → রিভিউতে আছে (yellow/orange), approved → অনুমোদিত (green),
+     rejected → বাতিল (red). */
+  var APP_STATUS = {
+    pending: { label: 'রিভিউতে আছে', cls: 'status-badge status-review' },
+    approved: { label: 'অনুমোদিত', cls: 'status-badge status-approved' },
+    rejected: { label: 'বাতিল', cls: 'status-badge status-rejected' },
+    done: { label: 'সম্পন্ন', cls: 'status-badge status-approved' }
+  };
+  function statusBadgeEl(status){
+    var s = APP_STATUS[status] || APP_STATUS.pending;
+    var el = document.createElement('span');
+    el.className = s.cls;
+    el.textContent = s.label;
+    return el;
+  }
+  function buildAppRecord(status){
+    var c = calc(), pm = app.payMethod, u = app.user || {};
+    return {
       appId: ensureAppId(),
+      name: u.name || '', mobile: u.mobile || '', job: u.job || '',
       type: app.type, bank: app.bank,
-      amount: app.amount, feeAmt: f, months: app.months,
+      amount: app.amount, feeAmt: fee(), months: app.months,
       emi: c.emi, total: c.total,
-      trx: $('#trxId').value.trim(),
-      method: pm ? pm.short : ''
+      trx: $('#trxId').value.trim().toUpperCase(),
+      senderNumber: senderNum(),
+      payMethod: pm ? pm.title : '',
+      payMethodShort: pm ? pm.short : '',
+      docs: {
+        front: app.docData.front, frontName: app.docs.front,
+        back: app.docData.back, backName: app.docs.back,
+        selfie: app.docData.selfie, selfieName: app.docs.selfie
+      },
+      shot: app.shotData, shotName: app.shot,
+      status: status, rejectReason: '',
+      createdAt: Date.now()
     };
-    app.balance = loanCredit(app.activeLoan);
-    app.balanceShown = true;
+  }
+  function upsertAppRecord(status){
+    var rec = buildAppRecord(status);
+    var list = loadApplications();
+    var idx = -1;
+    list.forEach(function(x, i){ if (x.appId === rec.appId) idx = i; });
+    if (idx >= 0){ rec.createdAt = list[idx].createdAt || rec.createdAt; list[idx] = rec; }
+    else list.unshift(rec);
+    saveApplications(list);
+    loadMyApps();
+    return rec;
+  }
+
+  function onPaymentSuccess(){
+    // Step-3 payment verified: the application becomes "অনুমোদিত" and the
+    // balance is credited with loan + 10% collateral fee (the existing rule).
+    var rec = upsertAppRecord('approved');
+    var credit = rec.amount + rec.feeAmt;
+    app.activeLoan = {
+      appId: rec.appId, type: rec.type, bank: rec.bank,
+      amount: rec.amount, feeAmt: rec.feeAmt, months: rec.months,
+      emi: rec.emi, total: rec.total, trx: rec.trx, method: rec.payMethodShort || ''
+    };
+    app.balance += credit;
+    if (app.user){
+      app.user.activeLoan = app.activeLoan;
+      app.user.balance = app.balance;
+      persistUser();
+    }
     syncDashboardLoan();
+    renderWithdrawals();
+    renderMyLoans();
     showModal({
       icon: '🎉',
-      title: 'পেমেন্ট সফল হয়েছে!',
-      text: 'জামানত ফি যাচাই সম্পন্ন হয়েছে। ' + typeById(app.type).name + ' ' + money(app.amount) + ' + ফেরতযোগ্য জামানত ' + money(f) + ' = মোট ' + money(app.balance) + ' আপনার ব্যালেন্সে যোগ হয়েছে।',
+      title: 'আবেদন অনুমোদিত হয়েছে!',
+      text: 'আপনার পেমেন্ট সফলভাবে যাচাই হয়েছে। ' + typeById(rec.type).name + ' ' + money(rec.amount) + ' + ফেরতযোগ্য জামানত ' + money(rec.feeAmt) + ' = মোট ' + money(credit) + ' আপনার ব্যালেন্সে যোগ হয়েছে।',
       btn: 'ড্যাশবোর্ডে যান',
       cb: function(){ resetApply(); enterAppPage('home'); }
     });
@@ -1987,9 +2281,52 @@
     renderDashTxns();
     renderProfileLoan();
   }
+  /* "আমার লোন" page: one card per application, each with its status badge.
+     The approved application is shown by the detailed active-loan card. */
+  function renderMyLoans(){
+    var wrap = $('#myAppsList');
+    if (!wrap) return;
+    wrap.innerHTML = '';
+    var apps = app.myApps || [];
+    var activeId = app.activeLoan ? app.activeLoan.appId : null;
+    apps.forEach(function(a){
+      if (a.appId === activeId) return;
+      var card = document.createElement('div');
+      card.className = 'profile-card';
+      card.style.marginTop = '16px';
+      var top = document.createElement('div');
+      top.className = 'profile-top';
+      var left = document.createElement('div');
+      var h = document.createElement('h3'); h.textContent = typeById(a.type).name;
+      var sm = document.createElement('small'); sm.textContent = 'আবেদন আইডি: ' + a.appId;
+      left.appendChild(h); left.appendChild(sm);
+      top.appendChild(left);
+      var badge = statusBadgeEl(a.status || 'pending');
+      badge.style.marginLeft = 'auto';
+      top.appendChild(badge);
+      card.appendChild(top);
+      function prow(lbl, val){
+        var r = document.createElement('div'); r.className = 'prow';
+        var s = document.createElement('span'); s.textContent = lbl;
+        var b = document.createElement('b'); b.textContent = val;
+        r.appendChild(s); r.appendChild(b);
+        card.appendChild(r);
+      }
+      prow('ব্যাংক / মাধ্যম', bankById(a.bank).name);
+      prow('লোনের পরিমাণ', money(a.amount));
+      prow('মেয়াদ', termLabel(a.months));
+      prow('আবেদনের তারিখ', fmtDate(a.createdAt));
+      if (a.status === 'rejected' && a.rejectReason) prow('বাতিলের কারণ', a.rejectReason);
+      wrap.appendChild(card);
+    });
+    var hasAny = apps.length > 0 || !!app.activeLoan;
+    $('#loansEmpty').classList.toggle('hidden', hasAny);
+    if (!app.activeLoan) $('#loanActiveCard').classList.add('hidden');
+  }
   function resetApply(){
     app.docs = { front:null, back:null, selfie:null };
-    app.shot = null; app.payMethod = null;
+    app.docData = { front:null, back:null, selfie:null };
+    app.shot = null; app.shotData = null; app.payMethod = null;
     app.appId = null; app.failedShot = null;
     ['fileFront','fileBack','fileSelfie','fileShot'].forEach(function(id){ $('#' + id).value = ''; });
     ['boxFront','boxBack','boxSelfie','boxShot'].forEach(function(id){ $('#' + id).classList.remove('done'); });
@@ -1999,6 +2336,7 @@
     $('#boxShot').querySelector('.u-txt').textContent = 'স্ক্রিনশট বা কিপ্যাড SMS ছবি আপলোড করুন (JPG/PNG)';
     $('#payError').classList.add('hidden');
     $('#trxId').value = '';
+    var sn = $('#senderNumber'); if (sn) sn.value = '';
     $('#confirm1').checked = false;
     updateConfirmBtn();
     showStep(1);
@@ -2106,7 +2444,7 @@
     var pending = 0;
     app.withdrawals.forEach(function(w){ if (w.status !== 'done') pending += w.amount; });
     if (amount > app.balance - pending) return showMsg(msg, false, 'ব্যালেন্স অপর্যাপ্ত — সর্বোচ্চ ' + money(app.balance - pending) + ' উত্তোলন করতে পারবেন।');
-    var w = { id: 'WD-' + (1000 + Math.floor(Math.random() * 9000)), method: app.wdMethod, number: number, amount: amount, status: 'review' };
+    var w = { id: 'WD-' + (1000 + Math.floor(Math.random() * 9000)), method: app.wdMethod, number: number, amount: amount, status: 'review', date: Date.now() };
     app.withdrawals.unshift(w);
     $('#wdAmount').value = '';
     showMsg(msg, false, '');
@@ -2151,6 +2489,20 @@
     top.appendChild(left); top.appendChild(amt); row.appendChild(top);
     return row;
   }
+  function appTxnRow(a){
+    var row = document.createElement('div'); row.className = 'wd-row';
+    var top = document.createElement('div'); top.className = 'wd-top';
+    var left = document.createElement('div');
+    var b = document.createElement('b'); b.textContent = 'লোন আবেদন — ' + typeById(a.type).name;
+    var sm = document.createElement('small'); sm.textContent = fmtDateShort(a.createdAt) + ' • ' + a.appId + ' • ' + bankById(a.bank).short;
+    left.appendChild(b); left.appendChild(sm);
+    var amt = document.createElement('span'); amt.className = 'wd-amt'; amt.textContent = money(a.amount);
+    top.appendChild(left); top.appendChild(amt); row.appendChild(top);
+    var st = document.createElement('div'); st.style.marginTop = '10px';
+    st.appendChild(statusBadgeEl(a.status || 'pending'));
+    row.appendChild(st);
+    return row;
+  }
   function renderWithdrawals(){
     var has = app.withdrawals.length > 0;
     var lw = $('#wdLoansWrap');
@@ -2163,6 +2515,7 @@
     if (tl){
       tl.innerHTML = '';
       var any = false;
+      (app.myApps || []).forEach(function(a){ tl.appendChild(appTxnRow(a)); any = true; });
       if (app.activeLoan){ tl.appendChild(creditRow(app.activeLoan)); any = true; }
       app.withdrawals.forEach(function(w){ tl.appendChild(wdRow(w, true)); any = true; });
       tl.classList.toggle('hidden', !any);
@@ -2173,22 +2526,29 @@
   function renderDashTxns(){
     var dt = $('#dashRecentTxns'); if (!dt) return;
     dt.innerHTML = '';
-    var L = app.activeLoan, any = false;
-    if (L){
-      any = true;
-      var r = document.createElement('div'); r.className = 'txn-row';
-      var s = document.createElement('span'); s.textContent = 'লোন বিতরণ + জামানত ফেরত (' + (L.method || '') + ' • TrxID: ' + L.trx + ')';
-      var b = document.createElement('b'); b.style.color = '#0a7a38'; b.textContent = '+' + money(loanCredit(L));
-      r.appendChild(s); r.appendChild(b); dt.appendChild(r);
-    }
-    app.withdrawals.forEach(function(w){
-      any = true;
-      var r = document.createElement('div'); r.className = 'txn-row';
-      var s = document.createElement('span'); s.textContent = 'টাকা উত্তোলন — ' + (w.method === 'bkash' ? 'বিকাশ' : 'নগদ') + ' (' + w.number + ') • ' + (w.status === 'done' ? 'উত্তোলন সম্পন্ন' : 'রিভিউতে আছে');
-      var b = document.createElement('b'); b.textContent = '−' + money(w.amount);
-      r.appendChild(s); r.appendChild(b); dt.appendChild(r);
+    var rows = [];
+    (app.myApps || []).forEach(function(a){
+      rows.push({ date: a.createdAt || 0, desc: 'লোন আবেদন', amt: money(a.amount), status: a.status || 'pending' });
     });
-    if (!any){ var p = document.createElement('p'); p.textContent = 'এখনো কোনো লেনদেন হয়নি।'; dt.appendChild(p); }
+    app.withdrawals.forEach(function(w){
+      rows.push({ date: w.date || 0, desc: 'টাকা উত্তোলন', amt: '−' + money(w.amount), status: w.status === 'done' ? 'done' : 'pending' });
+    });
+    if (!rows.length){ var p = document.createElement('p'); p.textContent = 'এখনো কোনো লেনদেন হয়নি।'; dt.appendChild(p); return; }
+    rows.sort(function(x, y){ return (y.date || 0) - (x.date || 0); });
+    var head = document.createElement('div'); head.className = 'txn-thead';
+    ['তারিখ', 'বিবরণ', 'পরিমাণ', 'স্থিতি'].forEach(function(h){
+      var s = document.createElement('span'); s.textContent = h; head.appendChild(s);
+    });
+    dt.appendChild(head);
+    rows.forEach(function(r){
+      var row = document.createElement('div'); row.className = 'txn-trow';
+      var d = document.createElement('span'); d.className = 't-date'; d.textContent = fmtDateShort(r.date);
+      var ds = document.createElement('span'); ds.className = 't-desc'; ds.textContent = r.desc;
+      var am = document.createElement('span'); am.className = 't-amt'; am.textContent = r.amt;
+      row.appendChild(d); row.appendChild(ds); row.appendChild(am);
+      row.appendChild(statusBadgeEl(r.status));
+      dt.appendChild(row);
+    });
   }
   function approveWithdrawal(id){
     var w = null;
@@ -2261,9 +2621,21 @@
   }
   function enterApp(u){
     app.user = u;
+    // Restore an admin-approved loan (and its balance) saved on the account.
+    if (u.activeLoan){
+      app.activeLoan = u.activeLoan;
+      app.balance = u.balance || loanCredit(u.activeLoan);
+    } else {
+      app.activeLoan = null;
+      app.balance = u.balance || 0;
+    }
+    loadMyApps();
     fillUserUI(u);
     $('#landingWrap').classList.add('hidden');
     $('#appWrap').classList.remove('hidden');
+    if (app.activeLoan) syncDashboardLoan();
+    renderWithdrawals();
+    renderMyLoans();
     enterAppPage('home');
   }
   function doLogout(){
@@ -2605,6 +2977,258 @@
     else document.documentElement.removeAttribute('data-theme');
     $all('.theme-toggle').forEach(function(b){ b.textContent = b.textContent.replace(/^[🌙☀️]/, tglDarkEl.checked ? '☀️' : '🌙'); });
   });
+
+  /* ---------- Admin dashboard ---------- */
+  // NOTE: no admin credential is held in this page. Verifying an admin
+  // password and exposing stored applicant data requires a server-side
+  // check, so the login gate stays disabled in this static build.
+  var ADMIN_PASS = null;
+  var adminAuthed = false, adminFilter = 'all', adminCurrentId = null;
+  var STATUS_TXT = { pending: '⏳ অপেক্ষমাণ', approved: '✓ অনুমোদিত', rejected: '✕ বাতিল' };
+  var STATUS_CLS = { pending: 'status-badge status-pending', approved: 'status-badge status-approved', rejected: 'status-badge status-rejected' };
+
+  function openAdmin(){
+    closeDrawer();
+    $('#adminOverlay').classList.add('on');
+    showMsg($('#adminMsg'), false, '');
+    if (adminAuthed){ showAdminDash(); }
+    else {
+      $('#adminLoginView').classList.remove('hidden');
+      $('#adminDashView').classList.add('hidden');
+      $('#adminDetailView').classList.add('hidden');
+      $('#adminPass').value = '';
+    }
+    window.scrollTo({ top: 0 });
+  }
+  function closeAdmin(){
+    $('#adminOverlay').classList.remove('on');
+    // If the signed-in user's account changed (e.g. an approval), refresh it.
+    if (app.user){
+      var accounts = loadAccounts();
+      var fresh = accounts[app.user.mobile];
+      if (fresh){
+        var hadLoan = !!app.activeLoan;
+        app.user = fresh;
+        if (fresh.activeLoan){
+          app.activeLoan = fresh.activeLoan;
+          app.balance = fresh.balance || loanCredit(fresh.activeLoan);
+          syncDashboardLoan();
+        } else if (!hadLoan){
+          app.balance = fresh.balance || app.balance;
+          refreshBalanceUI();
+        }
+        fillUserUI(fresh);
+      }
+      loadMyApps();
+      renderWithdrawals();
+      renderMyLoans();
+    }
+  }
+  $all('.js-admin-open').forEach(function(el){ el.addEventListener('click', function(){ openAdmin(); }); });
+  $('#adminLoginBack').addEventListener('click', closeAdmin);
+  $('#adminDashBack').addEventListener('click', closeAdmin);
+  $('#adminLogoutBtn').addEventListener('click', function(){
+    adminAuthed = false;
+    closeAdmin();
+  });
+  function tryAdminLogin(){
+    if ($('#adminPass').value === ADMIN_PASS){
+      adminAuthed = true;
+      showMsg($('#adminMsg'), false, '');
+      showAdminDash();
+    } else {
+      showMsg($('#adminMsg'), false, 'পাসওয়ার্ড মিলছে না। আবার চেষ্টা করুন।');
+    }
+  }
+  $('#adminLoginBtn').addEventListener('click', tryAdminLogin);
+  $('#adminPass').addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); tryAdminLogin(); } });
+
+  function showAdminDash(){
+    $('#adminLoginView').classList.add('hidden');
+    $('#adminDetailView').classList.add('hidden');
+    $('#adminDashView').classList.remove('hidden');
+    renderAdminList();
+    window.scrollTo({ top: 0 });
+  }
+  $all('#adminFilters .admin-filter').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      adminFilter = btn.getAttribute('data-afilter');
+      $all('#adminFilters .admin-filter').forEach(function(b){ b.classList.toggle('active', b === btn); });
+      renderAdminList();
+    });
+  });
+  function fmtDate(ts){
+    if (!ts) return '—';
+    var d = new Date(ts);
+    return toBn(d.getDate()) + ' ' + BN_MONTHS[d.getMonth()] + ', ' + toBn(d.getFullYear());
+  }
+  function renderAdminList(){
+    var list = loadApplications();
+    var counts = { pending: 0, approved: 0, rejected: 0 }, totalAmt = 0;
+    list.forEach(function(a){
+      if (counts[a.status] !== undefined) counts[a.status]++;
+      totalAmt += a.amount || 0;
+    });
+    $('#adStatTotal').textContent = toBn(list.length);
+    $('#adStatPending').textContent = toBn(counts.pending);
+    $('#adStatApproved').textContent = toBn(counts.approved);
+    $('#adStatRejected').textContent = toBn(counts.rejected);
+    $('#adStatAmount').textContent = money(totalAmt);
+    var wrap = $('#adminList');
+    wrap.innerHTML = '';
+    var shown = list.filter(function(a){ return adminFilter === 'all' || a.status === adminFilter; });
+    shown.forEach(function(a){
+      var card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'admin-app-card';
+      var top = document.createElement('div'); top.className = 'admin-app-top';
+      var left = document.createElement('div');
+      var b = document.createElement('b'); b.textContent = a.name || '—';
+      var sm = document.createElement('small'); sm.textContent = 'আইডি: ' + a.appId + ' • ' + (a.mobile || '') + ' • ' + fmtDate(a.createdAt);
+      left.appendChild(b); left.appendChild(sm);
+      var badge = document.createElement('span');
+      badge.className = STATUS_CLS[a.status] || STATUS_CLS.pending;
+      badge.textContent = STATUS_TXT[a.status] || a.status;
+      top.appendChild(left); top.appendChild(badge);
+      var meta = document.createElement('div'); meta.className = 'admin-app-meta';
+      var m1 = document.createElement('span'); m1.textContent = typeById(a.type).name + ' • ' + bankById(a.bank).short;
+      var m2 = document.createElement('b'); m2.textContent = money(a.amount);
+      meta.appendChild(m1); meta.appendChild(m2);
+      card.appendChild(top); card.appendChild(meta);
+      card.addEventListener('click', function(){ openAdminDetail(a.appId); });
+      wrap.appendChild(card);
+    });
+    var empty = $('#adminEmpty');
+    empty.classList.toggle('hidden', shown.length > 0);
+    if (!shown.length){
+      $('#adminEmptyText').textContent = list.length
+        ? 'এই ফিল্টারে কোনো আবেদন নেই।'
+        : 'এখনো কোনো লোন আবেদন জমা পড়েনি। কেউ আবেদন করলে এখানে দেখা যাবে।';
+    }
+  }
+  function setAdImg(key, src, name, label){
+    var slot = document.querySelector('[data-adimg="' + key + '"]');
+    if (!slot) return;
+    slot.innerHTML = '';
+    if (src){
+      var img = document.createElement('img');
+      img.src = src;
+      img.alt = label;
+      img.addEventListener('click', function(){ openLightbox(src, label); });
+      slot.appendChild(img);
+    } else {
+      var d = document.createElement('div');
+      d.className = 'no-img';
+      d.textContent = name ? ('ফাইল: ' + name + ' (ছবির প্রিভিউ নেই)') : 'কোনো ছবি পাওয়া যায়নি';
+      slot.appendChild(d);
+    }
+  }
+  function openAdminDetail(appId){
+    var list = loadApplications();
+    var a = null;
+    list.forEach(function(x){ if (x.appId === appId) a = x; });
+    if (!a) return;
+    adminCurrentId = appId;
+    $('#adminDashView').classList.add('hidden');
+    $('#adminDetailView').classList.remove('hidden');
+    $('#adName').textContent = a.name || '—';
+    $('#adAppId').textContent = a.appId;
+    var badge = $('#adStatusBadge');
+    badge.className = STATUS_CLS[a.status] || STATUS_CLS.pending;
+    badge.textContent = STATUS_TXT[a.status] || a.status;
+    $('#adMobile').textContent = a.mobile || '—';
+    $('#adJob').textContent = a.job || '—';
+    $('#adType').textContent = typeById(a.type).name;
+    $('#adBank').textContent = bankById(a.bank).name;
+    $('#adAmount').textContent = money(a.amount);
+    $('#adTerm').textContent = termLabel(a.months);
+    $('#adFee').textContent = money(a.feeAmt);
+    $('#adEmi').textContent = money(a.emi);
+    $('#adTotal').textContent = money(a.total);
+    $('#adDate').textContent = fmtDate(a.createdAt);
+    $('#adPayMethod').textContent = a.payMethod || '—';
+    $('#adSender').textContent = a.senderNumber || '—';
+    $('#adTrx').textContent = a.trx || '—';
+    setAdImg('front', a.docs && a.docs.front, a.docs && a.docs.frontName, 'NID — সামনের অংশ');
+    setAdImg('back', a.docs && a.docs.back, a.docs && a.docs.backName, 'NID — পেছনের অংশ');
+    setAdImg('selfie', a.docs && a.docs.selfie, a.docs && a.docs.selfieName, 'আবেদনকারীর সেলফি');
+    setAdImg('shot', a.shot, a.shotName, 'পেমেন্টের স্ক্রিনশট');
+    $('#adRejectBox').classList.add('hidden');
+    $('#adRejectReason').value = '';
+    showMsg($('#adRejectMsg'), false, '');
+    var done = $('#adDoneMsg');
+    if (a.status === 'approved'){
+      $('#adActionRow').classList.add('hidden');
+      showMsg(done, true, '✓ এই আবেদনটি অনুমোদিত হয়েছে — লোন + জামানত ফি আবেদনকারীর ব্যালেন্সে যোগ হয়ে গেছে।');
+    } else if (a.status === 'rejected'){
+      $('#adActionRow').classList.add('hidden');
+      showMsg(done, false, '✕ এই আবেদনটি বাতিল করা হয়েছে।' + (a.rejectReason ? ' কারণ: ' + a.rejectReason : ''));
+    } else {
+      $('#adActionRow').classList.remove('hidden');
+      showMsg(done, false, '');
+    }
+    window.scrollTo({ top: 0 });
+  }
+  $('#adminDetailBack').addEventListener('click', showAdminDash);
+  $('#adRejectBtn').addEventListener('click', function(){
+    $('#adRejectBox').classList.remove('hidden');
+    $('#adRejectReason').focus();
+  });
+  $('#adRejectCancel').addEventListener('click', function(){ $('#adRejectBox').classList.add('hidden'); });
+  $('#adRejectConfirm').addEventListener('click', function(){
+    var reason = $('#adRejectReason').value.trim();
+    if (!reason) return showMsg($('#adRejectMsg'), false, 'বাতিল করতে হলে কারণ লিখতে হবে।');
+    var list = loadApplications();
+    list.forEach(function(x){
+      if (x.appId === adminCurrentId && x.status === 'pending'){ x.status = 'rejected'; x.rejectReason = reason; }
+    });
+    saveApplications(list);
+    openAdminDetail(adminCurrentId);
+  });
+  $('#adApproveBtn').addEventListener('click', function(){
+    var list = loadApplications();
+    var a = null;
+    list.forEach(function(x){ if (x.appId === adminCurrentId) a = x; });
+    if (!a || a.status !== 'pending') return;
+    a.status = 'approved';
+    saveApplications(list);
+    // Credit the applicant: loan + 10% collateral fee (the existing rule),
+    // saved on their account so it shows when they log in.
+    var credit = a.amount + a.feeAmt;
+    var accounts = loadAccounts();
+    var acct = accounts[a.mobile];
+    if (acct){
+      acct.activeLoan = {
+        appId: a.appId, type: a.type, bank: a.bank,
+        amount: a.amount, feeAmt: a.feeAmt, months: a.months,
+        emi: a.emi, total: a.total, trx: a.trx, method: a.payMethodShort || ''
+      };
+      acct.balance = (acct.balance || 0) + credit;
+      accounts[a.mobile] = acct;
+      saveAccounts(accounts);
+    }
+    if (app.user && app.user.mobile === a.mobile){
+      app.user = acct || app.user;
+      app.activeLoan = acct ? acct.activeLoan : app.activeLoan;
+      app.balance = acct ? acct.balance : app.balance;
+      app.balanceShown = true;
+      if (app.activeLoan) syncDashboardLoan();
+    }
+    openAdminDetail(adminCurrentId);
+  });
+
+  /* ---------- Image lightbox ---------- */
+  function openLightbox(src, cap){
+    $('#lbImg').src = src;
+    $('#lbCap').textContent = cap || '';
+    $('#imgLightbox').classList.add('on');
+  }
+  function closeLightbox(){
+    $('#imgLightbox').classList.remove('on');
+    $('#lbImg').removeAttribute('src');
+  }
+  $('#lbClose').addEventListener('click', closeLightbox);
+  $('#imgLightbox').addEventListener('click', function(e){ if (e.target === this) closeLightbox(); });
 
   /* ---------- Init ---------- */
   syncTypeCards(); syncBankCards(); renderSummary(); renderFee(); updateConfirmBtn();
