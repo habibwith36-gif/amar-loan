@@ -2519,7 +2519,7 @@
       cb: function(){ enterAppPage('txns'); }
     });
   });
-  function wdRow(w, withApprove){
+  function wdRow(w){
     var row = document.createElement('div'); row.className = 'wd-row';
     var top = document.createElement('div'); top.className = 'wd-top';
     var left = document.createElement('div');
@@ -2533,11 +2533,6 @@
     if (w.status === 'done'){ badge.className = 'status-badge'; badge.textContent = '✓ উত্তোলন সম্পন্ন'; }
     else { badge.className = 'status-badge status-review'; badge.textContent = '⏳ অপেক্ষমাণ / রিভিউতে আছে'; }
     st.appendChild(badge); row.appendChild(st);
-    if (withApprove && w.status !== 'done'){
-      var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'btn btn-green'; btn.textContent = 'অ্যাপ্রুভ করুন (ডেমো)';
-      btn.addEventListener('click', function(){ approveWithdrawal(w.id); });
-      row.appendChild(btn);
-    }
     return row;
   }
   function creditRow(L){
@@ -2571,7 +2566,7 @@
     if (lw){
       lw.classList.toggle('hidden', !has);
       var ll = $('#wdListLoans'); ll.innerHTML = '';
-      app.withdrawals.forEach(function(w){ ll.appendChild(wdRow(w, true)); });
+      app.withdrawals.forEach(function(w){ ll.appendChild(wdRow(w)); });
     }
     var tl = $('#txnsList');
     if (tl){
@@ -2579,7 +2574,7 @@
       var any = false;
       (app.myApps || []).forEach(function(a){ tl.appendChild(appTxnRow(a)); any = true; });
       if (app.activeLoan){ tl.appendChild(creditRow(app.activeLoan)); any = true; }
-      app.withdrawals.forEach(function(w){ tl.appendChild(wdRow(w, true)); any = true; });
+      app.withdrawals.forEach(function(w){ tl.appendChild(wdRow(w)); any = true; });
       tl.classList.toggle('hidden', !any);
       $('#txnsEmpty').classList.toggle('hidden', any);
     }
@@ -2612,21 +2607,6 @@
       dt.appendChild(row);
     });
   }
-  function approveWithdrawal(id){
-    var w = null;
-    app.withdrawals.forEach(function(x){ if (x.id === id) w = x; });
-    if (!w || w.status === 'done') return;
-    if (app.balance < w.amount){
-      showModal({ icon: '⚠️', title: 'ব্যালেন্স অপর্যাপ্ত', text: 'বর্তমান ব্যালেন্স ' + money(app.balance) + ' — এই উত্তোলন অনুমোদনের জন্য পর্যাপ্ত ব্যালেন্স নেই।', btn: 'ঠিক আছে' });
-      return;
-    }
-    w.status = 'done';
-    app.balance -= w.amount;
-    refreshBalanceUI();
-    renderWithdrawals();
-    showModal({ icon: '✅', title: 'উত্তোলন সম্পন্ন!', text: money(w.amount) + ' আপনার ' + (w.method === 'bkash' ? 'বিকাশ' : 'নগদ') + ' নম্বর ' + w.number + '-এ পাঠানো হয়েছে। বর্তমান ব্যালেন্স: ' + money(app.balance) + '।', btn: 'ঠিক আছে' });
-  }
-
   /* ---------- Auth ---------- */
   function persistUser(){
     if (!app.user) return;
