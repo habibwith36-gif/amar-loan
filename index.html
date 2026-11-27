@@ -386,7 +386,20 @@
   .shot-thumb.on{display:block}
   .status-badge{display:inline-block;background:#e2f7ea;color:#0a7a38;border:1px solid #a9e4c0;font-size:12.5px;font-weight:800;padding:3px 12px;border-radius:99px;white-space:nowrap}
   html[data-theme="dark"] .status-badge{background:#173d2a;color:#7fe6a8;border-color:#2c5c47}
-  .quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .status-review{background:#fdf3e0;color:#9a6a00;border-color:#ecd9a0}
+  html[data-theme="dark"] .status-review{background:#33301c;color:#f5d67a;border-color:#5c5327}
+  .wd-list{display:grid;gap:10px}
+  .wd-row{background:var(--card);border-radius:14px;box-shadow:var(--shadow-sm);padding:14px 16px}
+  .wd-row .wd-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+  .wd-row .wd-top b{font-size:15.5px}
+  .wd-row .wd-top small{display:block;color:var(--muted);font-weight:600;margin-top:2px}
+  .wd-row .wd-amt{font-family:"Noto Serif Bengali",serif;font-size:18px;font-weight:800;white-space:nowrap}
+  .wd-row .btn{margin-top:12px;width:100%;padding:11px;font-size:15px}
+  .wd-zero{background:#fdecec;border:1.5px solid #f0a3a3;border-radius:14px;padding:16px;font-weight:700;color:#b02a2a;line-height:1.6}
+  html[data-theme="dark"] .wd-zero{background:#3d1f1f;border-color:#6b3232;color:#f3a3a3}
+  .wd-input{width:100%;border:2px solid #9db4c4;border-radius:12px;background:var(--field-bg);padding:13px 14px;font:inherit;font-size:16px;font-weight:600;color:var(--text)}
+  .wd-input:focus{outline:2px solid var(--accent);border-color:var(--accent)}
+  .quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
   .quick-item{background:var(--card);border:1.5px solid var(--line);border-radius:16px;box-shadow:var(--shadow-sm);padding:16px 8px;display:flex;flex-direction:column;align-items:center;gap:9px;font-family:inherit;font-weight:700;font-size:13.5px;color:var(--text);text-align:center;line-height:1.35;cursor:pointer;transition:.15s}
   .quick-item .q-ic{width:44px;height:44px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center}
   .quick-item:active{transform:scale(.97)}
@@ -427,6 +440,7 @@
     .auth{padding:24px 18px}
     .stat-grid{gap:9px}
     .stat-card strong{font-size:18px}
+    .quick-grid{grid-template-columns:repeat(2,1fr)}
     .overview-card{flex-direction:column;align-items:stretch;text-align:center}
   }
 </style>
@@ -687,6 +701,7 @@
         <button class="quick-item" data-nav="apply"><span class="q-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 15.5h.01M12 15.5h.01M15.5 15.5h.01"/></svg></span><span>লোন ক্যালকুলেটর</span></button>
         <button class="quick-item" data-nav="apply"><span class="q-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><path d="M12 8.5v7M8.5 12h7"/></svg></span><span>নতুন লোন আবেদন</span></button>
         <button class="quick-item" id="qsStatement"><span class="q-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4v10.5m0 0 4-4m-4 4-4-4M5 19.5h14"/></svg></span><span>ডাউনলোড স্টেটমেন্ট</span></button>
+        <button class="quick-item" data-nav="withdraw"><span class="q-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5h.01M18 14.5h.01"/></svg></span><span>টাকা উত্তোলন</span></button>
       </div>
 
       <h3 class="sec-h">লাইভ লোন ও গ্রাহক মতামত</h3>
@@ -893,17 +908,58 @@
         <div class="prow"><span>মাসিক কিস্তি</span><b id="laEmi">—</b></div>
         <div class="prow"><span>মেয়াদ</span><b id="laTerm">—</b></div>
         <div class="prow"><span>মোট পরিশোধযোগ্য</span><b id="laTotal">—</b></div>
+        <button class="btn btn-green" data-nav="withdraw" style="width:100%;margin-top:16px;padding:13px">টাকা উত্তোলন করুন</button>
+      </div>
+      <div id="wdLoansWrap" class="hidden">
+        <h3 class="sec-h">উত্তোলনের অনুরোধসমূহ</h3>
+        <div class="wd-list" id="wdListLoans"></div>
+      </div>
+    </section>
+
+    <!-- ===== Withdraw ===== -->
+    <section class="app-page" id="page-withdraw">
+      <div class="apply-head">
+        <button class="back-arrow" id="wdBack" aria-label="পেছনে যান"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <h2>টাকা উত্তোলন করুন</h2>
+      </div>
+      <div class="panel-card">
+        <h3>ব্যালেন্স থেকে টাকা উত্তোলন</h3>
+        <div class="panel-body">
+          <div class="summary-box" style="margin-top:0">
+            <div class="srow total" style="border-top:0;margin-top:0;padding-top:6px"><span>বর্তমান ব্যালেন্স:</span><b id="wdBalance" style="color:var(--accent)">৳০</b></div>
+          </div>
+          <div class="wd-zero hidden" id="wdZero" style="margin-top:16px">ব্যালেন্স শূন্য! দুঃখিত, আপনার একাউন্টে বর্তমানে কোনো ব্যালেন্স নেই।</div>
+          <div id="wdFormWrap">
+            <div class="form-msg" id="wdMsg" style="margin-top:16px"></div>
+            <p class="lbl" style="margin-top:16px">উত্তোলনের মাধ্যম বেছে নিন:</p>
+            <button type="button" class="pay-method selected" data-wm="bkash"><span class="pm-logo" style="background:#e2136e">bKash</span><span style="flex:1"><b>বিকাশ (bKash)</b><span>আপনার পার্সোনাল নম্বরে উত্তোলন</span></span><span class="pm-arrow">›</span></button>
+            <button type="button" class="pay-method" data-wm="nagad"><span class="pm-logo" style="background:#ee4023">Nagad</span><span style="flex:1"><b>নগদ (Nagad)</b><span>আপনার পার্সোনাল নম্বরে উত্তোলন</span></span><span class="pm-arrow">›</span></button>
+            <div style="margin-top:16px">
+              <label class="fld-lbl" for="wdNumber" id="wdNumberLbl">আপনার বিকাশ পার্সোনাল নম্বর</label>
+              <input class="wd-input" id="wdNumber" type="tel" inputmode="numeric" maxlength="11" placeholder="01XXXXXXXXX" autocomplete="tel">
+            </div>
+            <div style="margin-top:14px">
+              <label class="fld-lbl" for="wdAmount">উত্তোলনের পরিমাণ (৳)</label>
+              <input class="wd-input" id="wdAmount" type="text" inputmode="numeric" placeholder="যেমন: 5000">
+            </div>
+            <div class="step-nav">
+              <button class="btn btn-accent btn-next" id="wdSubmit" style="flex:1">উত্তোলনের অনুরোধ পাঠান →</button>
+            </div>
+            <p class="doc-note">অনুরোধ পাঠালে স্ট্যাটাস "রিভিউতে আছে" দেখাবে। অনুমোদন হলে টাকা আপনার দেওয়া বিকাশ/নগদ নম্বরে পাঠানো হবে এবং ব্যালেন্স থেকে ওই পরিমাণ কেটে নেওয়া হবে।</p>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- ===== Transactions ===== -->
     <section class="app-page" id="page-txns">
       <h3 class="sec-h" style="margin-top:4px">লেনদেন</h3>
-      <div class="empty-state">
+      <div class="empty-state" id="txnsEmpty">
         <div class="e-ic"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg></div>
         <h3>এখনো কোনো লেনদেন হয়নি</h3>
         <p>আপনার সব লেনদেনের বিবরণ এখানে দেখা যাবে।</p>
       </div>
+      <div class="wd-list hidden" id="txnsList"></div>
     </section>
 
     <!-- ===== Profile ===== -->
@@ -954,6 +1010,7 @@
       <button data-nav="home">🏠 হোম</button>
       <button data-nav="apply">📝 নতুন লোন আবেদন</button>
       <button data-nav="loans">💳 আমার লোন</button>
+      <button data-nav="withdraw">💸 টাকা উত্তোলন করুন</button>
       <button data-nav="txns">🔁 লেনদেন</button>
       <button data-nav="profile">👤 প্রোফাইল</button>
       <button class="theme-toggle" style="text-align:left">🌙 থিম বদলান</button>
@@ -1055,7 +1112,7 @@
     type: 'personal', bank: 'bkash', amount: 10000, months: 6, step: 1,
     docs: { front:null, back:null, selfie:null },
     payMethod: null, shot: null, balanceShown: false,
-    balance: 0, activeLoan: null, appId: null, failedShot: null, verifying: false
+    balance: 0, activeLoan: null, appId: null, failedShot: null, verifying: false, withdrawals: [], wdMethod: 'bkash'
   };
 
   /* ---------- Modal ---------- */
@@ -1188,6 +1245,7 @@
     return { bank:b, interest:interest, total:total, emi:emi };
   }
   function fee(){ return Math.round(app.amount * 0.10); }
+  function loanCredit(L){ return L.amount + L.feeAmt; }
   function ensureAppId(){
     if (!app.appId) app.appId = '#PF-' + (10000 + Math.floor(Math.random() * 90000));
     return app.appId;
@@ -1365,17 +1423,19 @@
     return false;
   }
   function buildWaLink(){
-    var pm = app.payMethod, u = app.user || {};
-    var lines = [
+    var u = app.user || {};
+    var pm = app.payMethod;
+    var msg = [
       'আসসালামু আলাইকুম, আমি "বাংলাদেশ ব্যাংক কর্তৃক ফি" পেমেন্ট করার চেষ্টা করেছি কিন্তু অ্যাপে সাবমিট/ভেরিফিকেশন সম্পন্ন হচ্ছে না। অনুগ্রহ করে ম্যানুয়ালি এপ্রুভ করে দিন।',
+      '',
       'নাম: ' + (u.name || ''),
       'ইউজার আইডি: ' + (u.mobile || ''),
       'আবেদন আইডি: ' + ensureAppId(),
-      'মাধ্যম: ' + (pm ? pm.mark : ''),
+      'মাধ্যম: ' + (pm ? pm.short : ''),
       'প্রেরক নম্বর: ' + (u.mobile || ''),
-      'TrxID: ' + $('#trxId').value.trim()
-    ];
-    return 'https://wa.me/8801825724681?text=' + encodeURIComponent(lines.join('\n'));
+      'TrxID: ' + $('#trxId').value.trim().toUpperCase()
+    ].join('\n');
+    return 'https://wa.me/8801825724681?text=' + encodeURIComponent(msg);
   }
   function refreshWaLink(){ $('#waApproveBtn').href = buildWaLink(); }
 
@@ -1404,7 +1464,6 @@
 
   function onPaymentSuccess(){
     var c = calc(), f = fee(), pm = app.payMethod;
-    app.balance = app.amount + f;
     app.activeLoan = {
       appId: ensureAppId(),
       type: app.type, bank: app.bank,
@@ -1413,6 +1472,7 @@
       trx: $('#trxId').value.trim(),
       method: pm ? pm.short : ''
     };
+    app.balance = loanCredit(app.activeLoan);
     app.balanceShown = true;
     syncDashboardLoan();
     showModal({
@@ -1424,10 +1484,10 @@
     });
   }
   function syncDashboardLoan(){
-    $('#balanceLabel').textContent = app.balanceShown ? money(app.balance) : 'ব্যালেন্স দেখুন';
+    refreshBalanceUI();
     var L = app.activeLoan;
     if (!L) return;
-    $('#overviewText').textContent = 'আপনার একটি চলমান লোন রয়েছে (' + typeById(L.type).name + ' — ' + money(L.amount) + '), ব্যালেন্সে ' + money(L.amount + L.feeAmt) + ' যোগ হয়েছে।';
+    $('#overviewText').textContent = 'আপনার একটি চলমান লোন রয়েছে (' + typeById(L.type).name + ' — ' + money(L.amount) + '), ব্যালেন্সে ' + money(loanCredit(L)) + ' যোগ হয়েছে।';
     var ob = $('#overviewBtn');
     ob.textContent = 'আমার লোন দেখুন';
     ob.setAttribute('data-nav', 'loans');
@@ -1441,7 +1501,7 @@
     $('#laBank').textContent = bankById(L.bank).name;
     $('#laAmount').textContent = money(L.amount);
     $('#laFee').textContent = money(L.feeAmt);
-    $('#laBalance').textContent = money(L.amount + L.feeAmt);
+    $('#laBalance').textContent = money(loanCredit(L));
     $('#laEmi').textContent = money(L.emi);
     $('#laTerm').textContent = termLabel(L.months);
     $('#laTotal').textContent = money(L.total);
@@ -1451,12 +1511,7 @@
     var s1 = document.createElement('span'); s1.textContent = typeById(L.type).name + ' (' + L.appId + ') • মাসিক কিস্তি ' + money(L.emi);
     var b1 = document.createElement('b'); b1.textContent = money(L.amount);
     r1.appendChild(s1); r1.appendChild(b1); da.appendChild(r1);
-    var dt = $('#dashRecentTxns');
-    dt.innerHTML = '';
-    var r2 = document.createElement('div'); r2.className = 'txn-row';
-    var s2 = document.createElement('span'); s2.textContent = 'লোন বিতরণ + জামানত ফেরত (' + (L.method || '') + ' • TrxID: ' + L.trx + ')';
-    var b2 = document.createElement('b'); b2.style.color = '#0a7a38'; b2.textContent = '+' + money(L.amount + L.feeAmt);
-    r2.appendChild(s2); r2.appendChild(b2); dt.appendChild(r2);
+    renderDashTxns();
   }
   function resetApply(){
     app.docs = { front:null, back:null, selfie:null };
@@ -1475,9 +1530,10 @@
   }
 
   /* ---------- App navigation ---------- */
-  var PAGES = ['home','apply','loans','txns','profile'];
+  var PAGES = ['home','apply','loans','txns','profile','withdraw'];
   function enterAppPage(name){
     PAGES.forEach(function(p){ $('#page-' + p).classList.toggle('on', p === name); });
+    if (name === 'withdraw') renderWithdrawPage();
     $all('.bnav-btn').forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-nav') === name); });
     closeDrawer();
     window.scrollTo({ top: 0 });
@@ -1518,7 +1574,7 @@
       'ব্যাংক / মাধ্যম: ' + bankById(L.bank).name,
       'লোনের পরিমাণ: ' + money(L.amount),
       'জামানত ফি (ফেরতপ্রাপ্ত): ' + money(L.feeAmt),
-      'ব্যালেন্সে যোগ হয়েছে: ' + money(L.amount + L.feeAmt),
+      'ব্যালেন্সে যোগ হয়েছে: ' + money(loanCredit(L)),
       'মাসিক কিস্তি: ' + money(L.emi),
       'মেয়াদ: ' + termLabel(L.months),
       'মোট পরিশোধযোগ্য: ' + money(L.total),
@@ -1534,6 +1590,139 @@
     a.remove();
     setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
   });
+
+  /* ---------- Withdraw ---------- */
+  function refreshBalanceUI(){
+    $('#balanceLabel').textContent = app.balanceShown ? money(app.balance) : 'ব্যালেন্স দেখুন';
+    var wb = $('#wdBalance'); if (wb) wb.textContent = money(app.balance);
+  }
+  function enDigits(s){
+    var bn = '০১২৩৪৫৬৭৮৯';
+    return String(s).replace(/[০-৯]/g, function(ch){ return String(bn.indexOf(ch)); });
+  }
+  function renderWithdrawPage(){
+    refreshBalanceUI();
+    var zero = app.balance <= 0;
+    $('#wdZero').classList.toggle('hidden', !zero);
+    $('#wdFormWrap').classList.toggle('hidden', zero);
+    showMsg($('#wdMsg'), false, '');
+  }
+  $all('[data-wm]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      app.wdMethod = btn.getAttribute('data-wm');
+      $all('[data-wm]').forEach(function(b){ b.classList.toggle('selected', b === btn); });
+      $('#wdNumberLbl').textContent = app.wdMethod === 'bkash' ? 'আপনার বিকাশ পার্সোনাল নম্বর' : 'আপনার নগদ পার্সোনাল নম্বর';
+    });
+  });
+  $('#wdBack').addEventListener('click', function(){ enterAppPage('home'); });
+  $('#wdSubmit').addEventListener('click', function(){
+    var msg = $('#wdMsg');
+    if (app.balance <= 0){ renderWithdrawPage(); return; }
+    var number = enDigits($('#wdNumber').value.trim());
+    var amount = parseInt(enDigits($('#wdAmount').value).replace(/[^0-9]/g, ''), 10);
+    if (!/^01[0-9]{9}$/.test(number)) return showMsg(msg, false, 'সঠিক ১১ ডিজিটের বিকাশ/নগদ পার্সোনাল নম্বর দিন (01 দিয়ে শুরু)।');
+    if (!amount || amount <= 0) return showMsg(msg, false, 'সঠিক উত্তোলনের পরিমাণ লিখুন।');
+    var pending = 0;
+    app.withdrawals.forEach(function(w){ if (w.status !== 'done') pending += w.amount; });
+    if (amount > app.balance - pending) return showMsg(msg, false, 'ব্যালেন্স অপর্যাপ্ত — সর্বোচ্চ ' + money(app.balance - pending) + ' উত্তোলন করতে পারবেন।');
+    var w = { id: 'WD-' + (1000 + Math.floor(Math.random() * 9000)), method: app.wdMethod, number: number, amount: amount, status: 'review' };
+    app.withdrawals.unshift(w);
+    $('#wdAmount').value = '';
+    showMsg(msg, false, '');
+    renderWithdrawals();
+    showModal({
+      icon: '⏳',
+      title: 'উত্তোলনের অনুরোধ জমা হয়েছে',
+      text: money(amount) + ' উত্তোলনের অনুরোধ রিভিউতে আছে। অনুমোদন হলে টাকা আপনার ' + (w.method === 'bkash' ? 'বিকাশ' : 'নগদ') + ' নম্বর ' + number + '-এ পাঠানো হবে।',
+      btn: 'লেনদেন দেখুন',
+      cb: function(){ enterAppPage('txns'); }
+    });
+  });
+  function wdRow(w, withApprove){
+    var row = document.createElement('div'); row.className = 'wd-row';
+    var top = document.createElement('div'); top.className = 'wd-top';
+    var left = document.createElement('div');
+    var b = document.createElement('b'); b.textContent = 'টাকা উত্তোলন — ' + (w.method === 'bkash' ? 'বিকাশ (bKash)' : 'নগদ (Nagad)');
+    var sm = document.createElement('small'); sm.textContent = 'নম্বর: ' + w.number + ' • আইডি: ' + w.id;
+    left.appendChild(b); left.appendChild(sm);
+    var amt = document.createElement('span'); amt.className = 'wd-amt'; amt.textContent = '−' + money(w.amount);
+    top.appendChild(left); top.appendChild(amt); row.appendChild(top);
+    var st = document.createElement('div'); st.style.marginTop = '10px';
+    var badge = document.createElement('span');
+    if (w.status === 'done'){ badge.className = 'status-badge'; badge.textContent = '✓ উত্তোলন সম্পন্ন'; }
+    else { badge.className = 'status-badge status-review'; badge.textContent = '⏳ অপেক্ষমাণ / রিভিউতে আছে'; }
+    st.appendChild(badge); row.appendChild(st);
+    if (withApprove && w.status !== 'done'){
+      var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'btn btn-green'; btn.textContent = 'অ্যাপ্রুভ করুন (ডেমো)';
+      btn.addEventListener('click', function(){ approveWithdrawal(w.id); });
+      row.appendChild(btn);
+    }
+    return row;
+  }
+  function creditRow(L){
+    var row = document.createElement('div'); row.className = 'wd-row';
+    var top = document.createElement('div'); top.className = 'wd-top';
+    var left = document.createElement('div');
+    var b = document.createElement('b'); b.textContent = 'লোন বিতরণ + জামানত ফেরত';
+    var sm = document.createElement('small'); sm.textContent = typeById(L.type).name + ' (' + L.appId + ') • ' + (L.method || '') + ' • TrxID: ' + L.trx;
+    left.appendChild(b); left.appendChild(sm);
+    var amt = document.createElement('span'); amt.className = 'wd-amt'; amt.style.color = '#0a7a38'; amt.textContent = '+' + money(loanCredit(L));
+    top.appendChild(left); top.appendChild(amt); row.appendChild(top);
+    return row;
+  }
+  function renderWithdrawals(){
+    var has = app.withdrawals.length > 0;
+    var lw = $('#wdLoansWrap');
+    if (lw){
+      lw.classList.toggle('hidden', !has);
+      var ll = $('#wdListLoans'); ll.innerHTML = '';
+      app.withdrawals.forEach(function(w){ ll.appendChild(wdRow(w, true)); });
+    }
+    var tl = $('#txnsList');
+    if (tl){
+      tl.innerHTML = '';
+      var any = false;
+      if (app.activeLoan){ tl.appendChild(creditRow(app.activeLoan)); any = true; }
+      app.withdrawals.forEach(function(w){ tl.appendChild(wdRow(w, true)); any = true; });
+      tl.classList.toggle('hidden', !any);
+      $('#txnsEmpty').classList.toggle('hidden', any);
+    }
+    renderDashTxns();
+  }
+  function renderDashTxns(){
+    var dt = $('#dashRecentTxns'); if (!dt) return;
+    dt.innerHTML = '';
+    var L = app.activeLoan, any = false;
+    if (L){
+      any = true;
+      var r = document.createElement('div'); r.className = 'txn-row';
+      var s = document.createElement('span'); s.textContent = 'লোন বিতরণ + জামানত ফেরত (' + (L.method || '') + ' • TrxID: ' + L.trx + ')';
+      var b = document.createElement('b'); b.style.color = '#0a7a38'; b.textContent = '+' + money(loanCredit(L));
+      r.appendChild(s); r.appendChild(b); dt.appendChild(r);
+    }
+    app.withdrawals.forEach(function(w){
+      any = true;
+      var r = document.createElement('div'); r.className = 'txn-row';
+      var s = document.createElement('span'); s.textContent = 'টাকা উত্তোলন — ' + (w.method === 'bkash' ? 'বিকাশ' : 'নগদ') + ' (' + w.number + ') • ' + (w.status === 'done' ? 'উত্তোলন সম্পন্ন' : 'রিভিউতে আছে');
+      var b = document.createElement('b'); b.textContent = '−' + money(w.amount);
+      r.appendChild(s); r.appendChild(b); dt.appendChild(r);
+    });
+    if (!any){ var p = document.createElement('p'); p.textContent = 'এখনো কোনো লেনদেন হয়নি।'; dt.appendChild(p); }
+  }
+  function approveWithdrawal(id){
+    var w = null;
+    app.withdrawals.forEach(function(x){ if (x.id === id) w = x; });
+    if (!w || w.status === 'done') return;
+    if (app.balance < w.amount){
+      showModal({ icon: '⚠️', title: 'ব্যালেন্স অপর্যাপ্ত', text: 'বর্তমান ব্যালেন্স ' + money(app.balance) + ' — এই উত্তোলন অনুমোদনের জন্য পর্যাপ্ত ব্যালেন্স নেই।', btn: 'ঠিক আছে' });
+      return;
+    }
+    w.status = 'done';
+    app.balance -= w.amount;
+    refreshBalanceUI();
+    renderWithdrawals();
+    showModal({ icon: '✅', title: 'উত্তোলন সম্পন্ন!', text: money(w.amount) + ' আপনার ' + (w.method === 'bkash' ? 'বিকাশ' : 'নগদ') + ' নম্বর ' + w.number + '-এ পাঠানো হয়েছে। বর্তমান ব্যালেন্স: ' + money(app.balance) + '।', btn: 'ঠিক আছে' });
+  }
 
   /* ---------- Auth ---------- */
   function fillUserUI(u){
