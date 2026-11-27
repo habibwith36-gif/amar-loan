@@ -9,6 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <style>
   :root{
     --bg:#eef2f4;
@@ -1664,6 +1666,124 @@
   function loadAccounts(){ try { return JSON.parse(store.get('amarloan_accounts') || '{}'); } catch(e){ return {}; } }
   function saveAccounts(a){ store.set('amarloan_accounts', JSON.stringify(a)); }
 
+  /* ---------- Firebase Firestore (project: amar-loan) ----------
+     The public site mirrors registrations, applications and visitor
+     events to Firestore with no login (create-only rules). Every write
+     is fire-and-forget: if Firebase is unreachable the page keeps
+     working locally and shows no error. */
+  var fbDb = null;
+  try {
+    if (window.firebase && firebase.initializeApp && firebase.firestore){
+      firebase.initializeApp({
+        apiKey: 'AIzaSyAB6h9InMUE_TOxS6TEmQtXVkrE2chB8eA',
+        authDomain: 'amar-loan.firebaseapp.com',
+        projectId: 'amar-loan',
+        storageBucket: 'amar-loan.firebasestorage.app',
+        messagingSenderId: '300506866378',
+        appId: '1:300506866378:web:67b06c44fc3bda87030a33'
+      });
+      fbDb = firebase.firestore();
+    }
+  } catch(e){ fbDb = null; }
+  function fbTs(){ try { return firebase.firestore.FieldValue.serverTimestamp(); } catch(e){ return new Date(); } }
+  function fbWrite(promise){ try { if (promise && promise.catch) promise.catch(function(){}); } catch(e){} }
+  function fbVisitorId(){
+    var id = store.get('amarloan_visitor');
+    if (!id){
+      id = 'v-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10) + Math.random().toString(36).slice(2, 6);
+      store.set('amarloan_visitor', id);
+    }
+    return id;
+  }
+  function fbEvent(page, event){
+    if (!fbDb) return;
+    try {
+      fbWrite(fbDb.collection('site_events').add({
+        visitorId: fbVisitorId(),
+        page: page || '',
+        event: event || 'pageview',
+        createdAt: fbTs()
+      }));
+    } catch(e){}
+  }
+  function fbRegistration(user){
+    if (!fbDb || !user) return;
+    try {
+      fbWrite(fbDb.collection('registrations').add({
+        name: user.name || '',
+        mobile: user.mobile || '',
+        userId: user.mobile || '',
+        job: user.job || '',
+        source: 'public-site',
+        createdAt: fbTs()
+      }));
+    } catch(e){}
+  }
+  // Downscale a stored data-URL photo to a small JPEG thumbnail (~400px max).
+  function fbThumb(dataUrl, cb){
+    if (!dataUrl || typeof dataUrl !== 'string' || dataUrl.indexOf('data:image') !== 0){ cb(null); return; }
+    try {
+      var img = new Image();
+      img.onload = function(){
+        try {
+          var maxD = 400, sc = Math.min(1, maxD / Math.max(img.width, img.height));
+          var cv = document.createElement('canvas');
+          cv.width = Math.max(1, Math.round(img.width * sc));
+          cv.height = Math.max(1, Math.round(img.height * sc));
+          cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+          cb(cv.toDataURL('image/jpeg', 0.72));
+        } catch(e){ cb(null); }
+      };
+      img.onerror = function(){ cb(null); };
+      img.src = dataUrl;
+    } catch(e){ cb(null); }
+  }
+  function fbApplication(rec){
+    if (!fbDb || !rec) return;
+    var docId = (rec.appId || '').replace(/[^A-Za-z0-9-]/g, '');
+    if (!docId) return;
+    var photos = {}, left = 4;
+    function done(key, val){
+      if (val) photos[key] = val;
+      if (--left > 0) return;
+      try {
+        var doc = {
+          name: rec.name || '',
+          mobile: rec.mobile || '',
+          userId: rec.mobile || '',
+          job: rec.job || '',
+          loanType: typeById(rec.type).name,
+          loanTypeId: rec.type,
+          bank: bankById(rec.bank).name,
+          bankId: rec.bank,
+          payMethod: rec.payMethod || '',
+          amount: rec.amount,
+          months: rec.months,
+          fee: rec.feeAmt,
+          appId: rec.appId,
+          senderNumber: rec.senderNumber || '',
+          trxId: rec.trx || '',
+          status: 'review',
+          source: 'public-site',
+          photoPending: !(photos.nidFront && photos.nidBack && photos.selfie && photos.paymentShot),
+          createdAt: fbTs()
+        };
+        if (photos.nidFront) doc.nidFront = photos.nidFront;
+        if (photos.nidBack) doc.nidBack = photos.nidBack;
+        if (photos.selfie) doc.selfie = photos.selfie;
+        if (photos.paymentShot) doc.paymentShot = photos.paymentShot;
+        // Doc id = application id, so a retry updates the same document
+        // slot instead of creating a duplicate application.
+        fbWrite(fbDb.collection('applications').doc(docId).set(doc));
+      } catch(e){}
+    }
+    var d = rec.docs || {};
+    fbThumb(d.front, function(v){ done('nidFront', v); });
+    fbThumb(d.back, function(v){ done('nidBack', v); });
+    fbThumb(d.selfie, function(v){ done('selfie', v); });
+    fbThumb(rec.shot, function(v){ done('paymentShot', v); });
+  }
+
   /* ---------- Data ---------- */
   var PROFESSIONS = ['শিক্ষার্থী','চাকরিজীবী','ব্যবসায়ী','কৃষক','দিনমজুর','প্রবাসী','গৃহিণী','ডাক্তার','ইঞ্জিনিয়ার','শিক্ষক','রিকশাচালক','গার্মেন্টস কর্মী','ব্যাংকার','ফ্রিল্যান্সার','বেকার','অবসরপ্রাপ্ত','অন্যান্য'];
 
@@ -2282,6 +2402,10 @@
     else list.unshift(rec);
     saveApplications(list);
     loadMyApps();
+    // Mirror the submitted application to Firestore (status "review")
+    // and log the visitor "applied" event — silently, local flow first.
+    fbApplication(rec);
+    fbEvent('apply', 'applied');
     return rec;
   }
 
@@ -2413,6 +2537,7 @@
       return;
     }
     PAGES.forEach(function(p){ $('#page-' + p).classList.toggle('on', p === name); });
+    fbEvent(name, 'pageview');
     if (name === 'withdraw') renderWithdrawPage();
     $all('.bnav-btn').forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-nav') === name); });
     closeDrawer();
@@ -2717,6 +2842,7 @@
     var user = { name:name, mobile:mobile, job:job, pass:pass, email:'', nid:'', address:'', photo:'', createdAt: Date.now() };
     accounts[mobile] = user;
     saveAccounts(accounts);
+    fbRegistration(user);
     store.set('amarloan_session', mobile);
     showMsg(msg, false, '');
     showModal({
@@ -2757,6 +2883,7 @@
     $('#loginView').classList.toggle('hidden', name !== 'login');
     $('#registerView').classList.toggle('hidden', name !== 'register');
     $('#resetView').classList.toggle('hidden', name !== 'reset');
+    fbEvent(name, 'pageview');
     window.scrollTo({ top: 0 });
   }
   $('#loginBack').addEventListener('click', function(){ showAuthView('landing'); });
@@ -2837,6 +2964,7 @@
     var user = { name:name, mobile:mobile, job:job, pass:pass, email:'', nid:'', address:'', photo:'', createdAt: Date.now() };
     accounts[mobile] = user;
     saveAccounts(accounts);
+    fbRegistration(user);
     store.set('amarloan_session', mobile);
     showMsg(msg, false, '');
     showModal({
@@ -3166,10 +3294,12 @@
   syncTypeCards(); syncBankCards(); renderSummary(); renderFee(); updateConfirmBtn();
   (function(){
     var sess = store.get('amarloan_session');
+    var restored = false;
     if (sess){
       var accounts = loadAccounts();
-      if (accounts[sess]) enterApp(accounts[sess]);
+      if (accounts[sess]){ enterApp(accounts[sess]); restored = true; }
     }
+    if (!restored) fbEvent('landing', 'pageview');
   })();
 })();
 </script>
