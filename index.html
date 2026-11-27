@@ -335,6 +335,15 @@
   html[data-theme="dark"] .upload-box.done{background:#173d2a}
   .upload-box.done .u-ic{color:var(--green-2)}
   .upload-box .fname{color:#0a7a38;font-weight:700;word-break:break-all}
+  .upload-box.invalid{border-color:#d92c2c;background:#fdecec}
+  html[data-theme="dark"] .upload-box.invalid{background:#3d1f1f;border-color:#8a3a3a}
+  .upload-box.invalid .u-ic{color:#d92c2c}
+  .upload-box .u-check{color:#0a7a38;font-weight:700}
+  .upload-box .u-err{display:none;color:#c22424;font-weight:700;font-size:13.5px;line-height:1.55;margin-top:8px}
+  html[data-theme="dark"] .upload-box .u-err{color:#f3a3a3}
+  .upload-box.invalid .u-err{display:block}
+  .upload-box .prev{display:none;margin:10px auto 0;max-width:150px;max-height:110px;border-radius:10px;border:1.5px solid var(--line);object-fit:cover}
+  .upload-box .prev.on{display:block}
   .doc-note{color:var(--text-2);font-size:14px;margin-top:16px;line-height:1.6}
 
   .fee-hero{background:var(--accent-soft);border:1.5px solid var(--accent-line);border-radius:16px;padding:18px;text-align:center}
@@ -956,12 +965,16 @@
                 <b>সামনের অংশ (Front)</b>
                 <span class="u-ic"><svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor"><path d="M4 7h2.6l1.7-2.4c.2-.3.5-.4.9-.4h5.6c.4 0 .7.1.9.4L17.4 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Zm8 11.2a4.4 4.4 0 1 0 0-8.8 4.4 4.4 0 0 0 0 8.8Zm0-2.2a2.2 2.2 0 1 1 0-4.4 2.2 2.2 0 0 1 0 4.4Z"/></svg></span>
                 <span class="u-txt">ছবি তুলুন বা ফাইল<br>আপলোড করুন</span>
+                <img class="prev" alt="আপলোড করা NID-এর সামনের অংশের ছবি">
+                <span class="u-err" role="alert"></span>
                 <input type="file" id="fileFront" accept="image/*,.pdf" class="hidden">
               </label>
               <label class="upload-box" id="boxBack">
                 <b>পেছনের অংশ (Back)</b>
                 <span class="u-ic"><svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor"><path d="M4 7h2.6l1.7-2.4c.2-.3.5-.4.9-.4h5.6c.4 0 .7.1.9.4L17.4 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Zm8 11.2a4.4 4.4 0 1 0 0-8.8 4.4 4.4 0 0 0 0 8.8Zm0-2.2a2.2 2.2 0 1 1 0-4.4 2.2 2.2 0 0 1 0 4.4Z"/></svg></span>
                 <span class="u-txt">ছবি তুলুন বা ফাইল<br>আপলোড করুন</span>
+                <img class="prev" alt="আপলোড করা NID-এর পেছনের অংশের ছবি">
+                <span class="u-err" role="alert"></span>
                 <input type="file" id="fileBack" accept="image/*,.pdf" class="hidden">
               </label>
             </div>
@@ -969,6 +982,8 @@
             <label class="upload-box" id="boxSelfie">
               <span class="u-ic"><svg width="42" height="42" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 20.5c.8-3.9 4.3-6 8.5-6s7.7 2.1 8.5 6"/></svg></span>
               <span class="u-txt">আপনার একটি স্পষ্ট ছবি আপলোড করুন</span>
+              <img class="prev" alt="আপলোড করা নিজের ছবি">
+              <span class="u-err" role="alert"></span>
               <input type="file" id="fileSelfie" accept="image/*" class="hidden">
             </label>
             <p class="doc-note">নিরাপত্তা নিশ্চিত করতে আপনার আপলোডকৃত সকল তথ্য এনক্রিপ্ট ও সুরক্ষিত রাখা হবে।</p>
@@ -1668,9 +1683,15 @@
   });
   $('#backTo1').addEventListener('click', function(){ showStep(1); });
   $('#toStep3').addEventListener('click', function(){
-    if (!app.docs.front) return showMsg($('#aMsg'), false, 'আগে NID-এর সামনের অংশের ছবি আপলোড করুন।');
-    if (!app.docs.back) return showMsg($('#aMsg'), false, 'এবার NID-এর পেছনের অংশের ছবি আপলোড করুন।');
-    if (!app.docs.selfie) return showMsg($('#aMsg'), false, 'সবশেষে আপনার সদ্য তোলা ছবি (Selfie/Photo) আপলোড করুন।');
+    var slots = [
+      { key:'front', box:'boxFront', miss:'আগে NID-এর সামনের অংশের ছবি আপলোড করুন।', bad:'এটি জাতীয় পরিচয়পত্রের সঠিক ছবি নয় — NID-এর সামনের অংশের স্পষ্ট ছবি দিন।' },
+      { key:'back', box:'boxBack', miss:'এবার NID-এর পেছনের অংশের ছবি আপলোড করুন।', bad:'এটি জাতীয় পরিচয়পত্রের সঠিক ছবি নয় — NID-এর পেছনের অংশের স্পষ্ট ছবি দিন।' },
+      { key:'selfie', box:'boxSelfie', miss:'সবশেষে আপনার সদ্য তোলা ছবি (Selfie/Photo) আপলোড করুন।', bad:'এটি সঠিক ছবি নয় — NID কার্ড বা স্ক্রিনশট নয়, আপনার নিজের সদ্য তোলা স্পষ্ট ছবি দিন।' }
+    ];
+    for (var i = 0; i < slots.length; i++){
+      var s = slots[i];
+      if (!app.docs[s.key]) return showMsg($('#aMsg'), false, $('#' + s.box).classList.contains('invalid') ? s.bad : s.miss);
+    }
     showStep(3);
   });
   $('#backTo2').addEventListener('click', function(){ showStep(2); });
@@ -1680,24 +1701,100 @@
     else enterAppPage('home');
   });
 
-  // Uploads
+  // Uploads — each file is checked before it is accepted: the NID slots take
+  // only a clear landscape (card-shaped) photo or a PDF; portrait photos,
+  // phone screenshots and other images are rejected with no ✓. The selfie
+  // slot likewise rejects card-shaped photos and screenshots.
+  function uploadErrMsg(key){
+    if (key === 'front') return 'এটি জাতীয় পরিচয়পত্রের সঠিক ছবি নয় — NID-এর সামনের অংশের স্পষ্ট ছবি দিন।';
+    if (key === 'back') return 'এটি জাতীয় পরিচয়পত্রের সঠিক ছবি নয় — NID-এর পেছনের অংশের স্পষ্ট ছবি দিন।';
+    return 'এটি সঠিক ছবি নয় — NID কার্ড বা স্ক্রিনশট নয়, আপনার নিজের সদ্য তোলা স্পষ্ট ছবি দিন।';
+  }
+  function restoreUploadHint(box, key){
+    var txt = box.querySelector('.u-txt');
+    if (key === 'selfie') txt.textContent = 'আপনার একটি স্পষ্ট ছবি আপলোড করুন';
+    else txt.innerHTML = 'ছবি তুলুন বা ফাইল<br>আপলোড করুন';
+  }
+  function rejectUpload(box, key, input){
+    app.docs[key] = null;
+    box.classList.remove('done');
+    box.classList.add('invalid');
+    restoreUploadHint(box, key);
+    var prev = box.querySelector('.prev');
+    if (prev){ prev.classList.remove('on'); prev.removeAttribute('src'); }
+    var err = box.querySelector('.u-err');
+    if (err) err.textContent = uploadErrMsg(key);
+    showMsg($('#aMsg'), false, uploadErrMsg(key));
+    input.value = '';
+  }
+  function acceptUpload(box, key, f, url){
+    app.docs[key] = f.name;
+    box.classList.remove('invalid');
+    box.classList.add('done');
+    var err = box.querySelector('.u-err');
+    if (err) err.textContent = '';
+    var txt = box.querySelector('.u-txt');
+    txt.innerHTML = '';
+    var ok = document.createElement('span'); ok.className = 'u-check'; ok.textContent = '✓ আপলোড হয়েছে';
+    var fn = document.createElement('span'); fn.className = 'fname'; fn.textContent = f.name;
+    txt.appendChild(ok); txt.appendChild(document.createElement('br')); txt.appendChild(fn);
+    var prev = box.querySelector('.prev');
+    if (prev){
+      if (url){ prev.src = url; prev.classList.add('on'); }
+      else { prev.classList.remove('on'); prev.removeAttribute('src'); }
+    }
+    showMsg($('#aMsg'), false, '');
+  }
+  function resetDocBox(boxId, key){
+    var box = $('#' + boxId);
+    if (!box) return;
+    box.classList.remove('done');
+    box.classList.remove('invalid');
+    var err = box.querySelector('.u-err');
+    if (err) err.textContent = '';
+    var prev = box.querySelector('.prev');
+    if (prev){ prev.classList.remove('on'); prev.removeAttribute('src'); }
+    restoreUploadHint(box, key);
+  }
   function bindUpload(inputId, boxId, key){
     var input = $('#' + inputId), box = $('#' + boxId);
     input.addEventListener('change', function(){
       var f = input.files && input.files[0];
       if (!f) return;
+      app.docs[key] = null;
       if (f.size > 5 * 1024 * 1024){
         showMsg($('#aMsg'), false, 'ফাইলটি ৫ MB-এর বেশি — ছোট ফাইল আপলোড করুন।');
         input.value = ''; return;
       }
-      app.docs[key] = f.name;
-      box.classList.add('done');
-      var txt = box.querySelector('.u-txt');
-      txt.innerHTML = '';
-      var ok = document.createElement('span'); ok.textContent = '✓ আপলোড হয়েছে'; ok.style.color = '#0a7a38'; ok.style.fontWeight = '700';
-      var fn = document.createElement('span'); fn.className = 'fname'; fn.textContent = f.name;
-      txt.appendChild(ok); txt.appendChild(document.createElement('br')); txt.appendChild(fn);
-      showMsg($('#aMsg'), false, '');
+      var isPdf = /pdf$/i.test(f.type || '') || /\.pdf$/i.test(f.name);
+      var isImg = (f.type && f.type.indexOf('image/') === 0) || /\.(jpe?g|png|webp|gif|bmp)$/i.test(f.name);
+      if (key !== 'selfie' && isPdf){ acceptUpload(box, key, f, null); return; }
+      if (!isImg){ rejectUpload(box, key, input); return; }
+      box.classList.remove('done');
+      box.classList.remove('invalid');
+      var err = box.querySelector('.u-err');
+      if (err) err.textContent = '';
+      box.querySelector('.u-txt').textContent = 'ছবি যাচাই করা হচ্ছে…';
+      var url = URL.createObjectURL(f);
+      var img = new Image();
+      img.onload = function(){
+        var ratio = img.naturalWidth / img.naturalHeight;
+        var shotName = /screenshot|screen[\s_-]?shot/i.test(f.name);
+        var valid;
+        if (key === 'selfie'){
+          // A real selfie is a portrait/square photo — not a wide card
+          // photo and not a tall phone screenshot.
+          valid = !shotName && ratio >= 0.55 && ratio <= 1.3;
+        } else {
+          // An NID card is landscape (about 1.59:1) — portrait or
+          // near-square images (screenshots, other photos) do not pass.
+          valid = !shotName && ratio >= 1.2 && ratio <= 2.2;
+        }
+        if (valid) acceptUpload(box, key, f, url);
+        else { URL.revokeObjectURL(url); rejectUpload(box, key, input); }
+      };
+      img.onerror = function(){ URL.revokeObjectURL(url); rejectUpload(box, key, input); };
+      img.src = url;
     });
   }
   bindUpload('fileFront', 'boxFront', 'front');
@@ -1896,6 +1993,7 @@
     app.appId = null; app.failedShot = null;
     ['fileFront','fileBack','fileSelfie','fileShot'].forEach(function(id){ $('#' + id).value = ''; });
     ['boxFront','boxBack','boxSelfie','boxShot'].forEach(function(id){ $('#' + id).classList.remove('done'); });
+    resetDocBox('boxFront', 'front'); resetDocBox('boxBack', 'back'); resetDocBox('boxSelfie', 'selfie');
     var thumb = $('#shotThumb');
     thumb.classList.remove('on'); thumb.removeAttribute('src');
     $('#boxShot').querySelector('.u-txt').textContent = 'স্ক্রিনশট বা কিপ্যাড SMS ছবি আপলোড করুন (JPG/PNG)';
