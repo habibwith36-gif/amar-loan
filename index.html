@@ -443,6 +443,171 @@
     .quick-grid{grid-template-columns:repeat(2,1fr)}
     .overview-card{flex-direction:column;align-items:stretch;text-align:center}
   }
+
+  /* ===== Brand logos ===== */
+  .bank-card .blogo{background:#fff;border:1px solid var(--line);height:64px}
+  html[data-theme="dark"] .bank-card .blogo{background:#f2f6f8}
+  .blogo-in{display:flex;align-items:center;gap:7px;justify-content:center;font-weight:800;font-size:15px;line-height:1.15;padding:0 4px;text-align:center;flex-wrap:wrap}
+  .blogo-in svg{flex:none}
+  .blogo-in small{display:block;font-size:10px;font-weight:700;letter-spacing:.08em}
+  .pm-logo{background:#fff!important;border:1px solid var(--line);width:66px!important;height:48px!important}
+  .pm-logo .blogo-in{font-size:12.5px;gap:5px}
+  #payIntroIcon{background:#fff!important;border:1px solid var(--line);width:66px!important;height:44px!important}
+  #payIntroIcon .blogo-in{font-size:12.5px;gap:5px}
+
+  /* ===== Landing reviews carousel ===== */
+  .rev-wrap{position:relative;max-width:1400px;margin:26px auto 0}
+  .reviews{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .reviews::-webkit-scrollbar{display:none}
+  .review{flex:0 0 min(320px,80vw);scroll-snap-align:start}
+  .rev-btn{position:absolute;top:36%;z-index:3;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow-sm);font-size:24px;line-height:1;color:var(--text);display:grid;place-items:center}
+  .rev-btn.prev{left:-4px}
+  .rev-btn.next{right:-4px}
+  @media(max-width:640px){.rev-btn{display:none}}
+
+  /* ===== Live feed ===== */
+  .live-feed{display:block}
+  .feed-card{background:var(--card);border-radius:14px;box-shadow:var(--shadow-sm);padding:13px 15px;margin-bottom:10px;overflow:hidden;transition:height .6s ease,opacity .6s ease,margin .6s ease,padding .6s ease;animation:feedIn .6s ease}
+  @keyframes feedIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+  .feed-card.out{opacity:0}
+  .feed-top{display:flex;gap:10px;align-items:center}
+  .feed-top .avatar{width:42px;height:42px;font-size:20px}
+  .feed-top b{display:block;font-size:14.5px;line-height:1.3}
+  .feed-top small{color:var(--muted);font-weight:600;font-size:12.5px}
+  .verified{margin-left:auto;flex:none;background:#e2f7ea;color:#0a7a38;border:1px solid #a9e4c0;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:99px}
+  html[data-theme="dark"] .verified{background:#173d2a;color:#7fe6a8;border-color:#2c5c47}
+  .feed-mid{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:9px}
+  .feed-mid b{color:#1d4e79;font-size:14.5px}
+  html[data-theme="dark"] .feed-mid b{color:#9fd8ff}
+  .amt-pill{flex:none;background:#e2f7ea;color:#0a7a38;font-weight:800;font-size:13.5px;padding:4px 12px;border-radius:99px;font-family:"Noto Serif Bengali",serif}
+  html[data-theme="dark"] .amt-pill{background:#173d2a;color:#7fe6a8}
+  .feed-card p{margin:8px 0 0;font-size:13.5px;font-style:italic;color:var(--text-2);line-height:1.55}
+  @media (prefers-reduced-motion: reduce){.feed-card{animation:none}}
+
+  /* ===== Profile settings ===== */
+  .prof-head{display:flex;gap:18px;align-items:flex-start}
+  .prof-av-col{flex:none;text-align:center}
+  .prof-av{position:relative;width:104px;height:104px;border-radius:50%;border:2px solid var(--line);background:#dff0ea;padding:0;overflow:visible;display:grid;place-items:center;cursor:pointer;color:#7d99ad}
+  .prof-av img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+  .prof-av-fallback{display:grid;place-items:center;width:100%;height:100%}
+  .cam-badge{position:absolute;right:-2px;bottom:-2px;width:38px;height:38px;border-radius:50%;background:#0a7a38;border:2.5px solid #fff;display:grid;place-items:center;font-size:17px;box-shadow:var(--shadow-sm)}
+  .change-photo{background:none;border:0;color:#0a7a38;font-weight:700;font-size:14.5px;margin-top:10px;font-family:inherit;cursor:pointer;padding:4px 2px}
+  html[data-theme="dark"] .change-photo{color:#4ade80}
+  .prof-head-info{flex:1;min-width:0;padding-top:8px}
+  .prof-head-info h3{font-family:"Noto Serif Bengali",serif;margin:0;font-size:24px;font-weight:900}
+  .prof-head-info p{margin:7px 0 0;font-size:15px;color:var(--text-2);font-weight:600}
+  .card-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:6px}
+  .card-head h3{font-family:"Noto Serif Bengali",serif;margin:0;font-size:18.5px;font-weight:800}
+  .edit-btn{background:none;border:0;color:var(--blue);font-weight:700;font-size:15.5px;font-family:inherit;cursor:pointer;padding:6px 4px}
+  .pf-row{display:grid;grid-template-columns:42% 58%;gap:10px;align-items:center;padding:9px 0}
+  .pf-row label{font-weight:600;font-size:15px}
+  .pf-input{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;font:inherit;font-size:15px;background:var(--bg-soft);color:var(--text);display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .pf-input[readonly]{color:var(--text-2)}
+  .pf-input:not([readonly]){border-color:var(--blue);background:var(--card)}
+  .verified-tick{color:#0a7a38;font-weight:900;font-size:17px;flex:none}
+  .prof-noloan{text-align:center;padding:16px 6px 8px}
+  .prof-noloan p{margin:0 0 12px;color:var(--text-2);font-weight:600;font-size:14.5px;line-height:1.6}
+  .prof-actions{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:20px;flex-wrap:wrap}
+  .pw-link{background:none;border:0;color:#1d4e79;font-weight:700;font-size:15.5px;font-family:inherit;cursor:pointer;text-decoration:underline;padding:8px 2px}
+  html[data-theme="dark"] .pw-link{color:#9fd8ff}
+  .prof-actions .save-btn{width:auto;padding:13px 22px}
+  .user-av img{width:100%;height:100%;object-fit:cover}
+  @media(max-width:480px){.pf-row{grid-template-columns:1fr}.prof-head{flex-direction:column;align-items:center;text-align:center}.prof-head-info{text-align:center}}
+
+  /* ===== Photo source sheet ===== */
+  .sheet-overlay{position:fixed;inset:0;background:rgba(10,25,38,.45);z-index:320;display:none}
+  .sheet-overlay.on{display:block}
+  .sheet{position:absolute;left:50%;transform:translateX(-50%);bottom:26px;width:min(400px,92vw);background:var(--card);border-radius:22px;box-shadow:var(--shadow);padding:10px;animation:sheetUp .25s ease}
+  @keyframes sheetUp{from{opacity:0;transform:translate(-50%,16px)}to{opacity:1;transform:translate(-50%,0)}}
+  .sheet-item{display:flex;align-items:center;gap:16px;width:100%;background:none;border:0;padding:15px 14px;font-family:inherit;font-size:17px;font-weight:600;color:var(--text);text-align:left;border-radius:14px;cursor:pointer}
+  .sheet-item:active{background:var(--bg-soft)}
+  .sheet-ic{width:30px;text-align:center;flex:none;display:grid;place-items:center}
+
+  /* ===== Password / care / zero modals ===== */
+  .pw-modal{text-align:left;max-width:430px}
+  .pw-head{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+  .pw-head h3{font-family:"Noto Serif Bengali",serif;margin:0;font-size:19px;font-weight:800;flex:1}
+  .pw-lock{font-size:21px}
+  .pw-x{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);font-size:16px;color:var(--text);flex:none}
+  .pw-actions{display:flex;gap:12px;margin-top:6px}
+  .pw-actions .btn{flex:1;padding:13px}
+  .care-ic{width:78px;height:78px;margin:0 auto 14px;border-radius:50%;background:#e7f9ee;border:1.5px solid #a9e4c0;display:grid;place-items:center;font-size:36px}
+  html[data-theme="dark"] .care-ic{background:#173d2a}
+  .care-box{background:var(--bg-soft);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:16px;text-align:center}
+  .care-box p{margin:5px 0;font-size:15px;color:var(--text-2)}
+  .care-box a{color:var(--blue);font-weight:700;text-decoration:none}
+  .zero-modal{padding-top:0;overflow:hidden}
+  .zero-brand{margin:0 -26px 8px;padding:14px;background:var(--bg-soft);border-bottom:1px solid var(--line);font-weight:800;font-size:15.5px;color:#1d4e79}
+  html[data-theme="dark"] .zero-brand{color:#9fd8ff}
+  .zero-brand span{color:#0a7a38}
+  .zero-x{width:84px;height:84px;margin:16px auto 14px;border-radius:50%;background:#fdecec;border:2px solid #f3b8b8;color:#d92c2c;display:grid;place-items:center;font-size:40px;font-weight:900}
+  .zero-btn{background:#e5322d;color:#fff;width:100%;margin-top:20px;padding:14px;font-size:16.5px;border-radius:12px}
+
+  /* ===== Settings page ===== */
+  .set-card{padding:8px 18px}
+  .set-row{display:flex;align-items:center;gap:12px;padding:15px 2px;border-bottom:1px solid var(--line);font-size:15.5px;font-weight:600;width:100%;background:none;border-top:0;border-left:0;border-right:0;font-family:inherit;color:var(--text);text-align:left}
+  .set-row:last-child{border-bottom:0}
+  button.set-row{cursor:pointer}
+  .set-ic{width:40px;height:40px;flex:none;border-radius:50%;background:#e7f9ee;display:grid;place-items:center;font-size:19px}
+  html[data-theme="dark"] .set-ic{background:#173d2a}
+  .set-row .dm-arrow{margin-left:auto;color:var(--muted);font-size:20px}
+  .lang-badge{border:1.5px solid #a9e4c0;background:#e7f9ee;color:#0a7a38;font-weight:800;font-size:14px;padding:5px 16px;border-radius:9px}
+  html[data-theme="dark"] .lang-badge{background:#173d2a;color:#7fe6a8;border-color:#2c5c47}
+  .tgl{position:relative;width:52px;height:30px;flex:none;display:inline-block;margin-left:auto}
+  .tgl input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:1}
+  .tgl .tr{position:absolute;inset:0;background:#cfdde6;border-radius:99px;transition:.2s;pointer-events:none}
+  html[data-theme="dark"] .tgl .tr{background:#334a5c}
+  .tgl .tr::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25);transition:.2s}
+  .tgl input:checked + .tr{background:#0a7a38}
+  .tgl input:checked + .tr::after{left:25px}
+  .warn-banner{margin-top:18px;background:#fdf6e0;border:1.5px solid #ecd9a0;border-radius:14px;padding:14px 16px;font-weight:700;font-size:14.5px;line-height:1.6;color:#7a5b00}
+  html[data-theme="dark"] .warn-banner{background:#33301c;border-color:#5c5327;color:#f5d67a}
+
+  /* ===== Drawer (new) ===== */
+  .drawer{width:min(350px,90vw)}
+  .drawer-brand{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)}
+  .drawer-scroll{overflow-y:auto;flex:1;padding-bottom:18px}
+  .drawer-profile{margin:14px 14px 4px;background:var(--bg-soft);border:1.5px solid var(--line);border-radius:16px;padding:13px 14px;display:flex;gap:12px;align-items:center;width:calc(100% - 28px);font-family:inherit;color:var(--text);text-align:left;cursor:pointer}
+  .drawer-profile .user-av{width:52px;height:52px}
+  .drawer-profile b{display:block;font-size:16.5px;font-family:"Noto Serif Bengali",serif}
+  .drawer-profile small{color:var(--muted);font-weight:600}
+  .drawer-profile .dm-arrow{margin-left:auto;color:var(--muted);font-size:22px}
+  .drawer-prof-note{text-align:center;color:var(--text-2);font-weight:600;font-size:13.5px;margin:8px 0 2px}
+  .drawer nav.drawer-menu{margin:10px 14px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;overflow:hidden;padding:0;display:block}
+  .drawer nav.drawer-menu button{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:14px 16px;font-family:inherit;font-size:15.5px;font-weight:600;color:var(--text);text-align:left;border-radius:0;cursor:pointer}
+  .drawer nav.drawer-menu button:last-child{border-bottom:0}
+  .drawer nav.drawer-menu button:active{background:var(--bg-soft)}
+  .dm-ic{width:26px;text-align:center;flex:none;font-size:18px}
+  .dm-arrow{margin-left:auto;color:var(--muted);font-size:20px;flex:none}
+
+  /* ===== Terms overlay ===== */
+  .terms-overlay{position:fixed;inset:0;background:var(--app-bg);z-index:300;display:none;overflow-y:auto}
+  .terms-overlay.on{display:block}
+  .terms-in{max-width:640px;margin:0 auto;padding:18px 16px 70px}
+  .terms-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+  .terms-head h2{font-family:"Noto Serif Bengali",serif;margin:0;font-size:21px;font-weight:800}
+  .terms-card{background:var(--card);border-radius:20px;box-shadow:var(--shadow-sm);padding:24px 22px;font-size:15px;line-height:1.8;color:var(--text-2)}
+  .terms-card .t-brand{display:flex;gap:14px;align-items:center;padding-bottom:16px;border-bottom:1px solid var(--line)}
+  .terms-card .t-brand h3{font-family:"Noto Serif Bengali",serif;margin:0;font-size:20px;font-weight:800;color:var(--text)}
+  .terms-card .t-brand p{margin:3px 0 0;color:#0a7a38;font-weight:700;font-size:14px}
+  html[data-theme="dark"] .terms-card .t-brand p{color:#4ade80}
+  .terms-card h4{font-family:"Noto Serif Bengali",serif;color:var(--text);font-size:16.5px;margin:22px 0 6px}
+  .terms-card h5{font-family:"Noto Serif Bengali",serif;color:var(--text);font-size:15.5px;margin:16px 0 4px}
+  .terms-card p{margin:5px 0}
+  .terms-card .t-sec{border-top:2px solid var(--text-2);border-bottom:2px solid var(--text-2);padding:8px 0;margin:26px 0 6px}
+  .terms-card .t-sec h4{margin:0}
+
+  /* ===== Password show/hide ===== */
+  .pw-wrap{position:relative}
+  .pw-wrap input{padding-right:48px!important;width:100%}
+  .eye-btn{position:absolute;right:5px;top:50%;transform:translateY(-50%);width:38px;height:38px;border:0;background:none;display:grid;place-items:center;color:var(--muted);cursor:pointer;border-radius:9px}
+  .eye-btn:active{background:var(--bg-soft)}
+
+  /* ===== Footer contact buttons (3) ===== */
+  .contact-btns{grid-template-columns:repeat(3,1fr)}
+  .contact-btns .btn{flex-direction:column;gap:6px;font-size:13.5px;padding:13px 6px;text-align:center}
+  button.btn-care{font-family:inherit;cursor:pointer}
+  .support-fab{border:0;font-family:inherit}
 </style>
 </head>
 <body>
@@ -544,7 +709,9 @@
       <div class="bar-row"><span>১</span><span style="color:var(--star)">★</span><div class="track"><div class="fill" style="width:0%"></div></div></div>
     </div>
   </div>
-  <div class="reviews">
+  <div class="rev-wrap">
+  <button type="button" class="rev-btn prev" id="revPrev" aria-label="আগের রিভিউ">‹</button>
+  <div class="reviews" id="revTrack">
     <article class="review">
       <div class="review-head"><div class="avatar av1">👨🏽</div><div><b>কামরুল ইসলাম, গৃহিণী</b><span class="stars">★★★★<span class="off">★</span></span></div></div>
       <p>"কিস্তি দেওয়াটা অনেক সহজ। সুদ আরেকটু কম হলে আরও ভালো হতো।"</p>
@@ -570,6 +737,8 @@
       <p>"কোনো লুকানো চার্জ নেই, এটাই সবচেয়ে ভালো লেগেছে। সার্ভিস অনেক ফাস্ট!"</p>
     </article>
   </div>
+  <button type="button" class="rev-btn next" id="revNext" aria-label="পরের রিভিউ">›</button>
+  </div>
 </section>
 
 <!-- Register / Login -->
@@ -594,7 +763,7 @@
       </div>
       <div class="field">
         <label for="regPass">পাসওয়ার্ড</label>
-        <input id="regPass" type="password" placeholder="কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড" autocomplete="new-password">
+        <div class="pw-wrap"><input id="regPass" type="password" placeholder="কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড" autocomplete="new-password"><button type="button" class="eye-btn" data-for="regPass" aria-label="পাসওয়ার্ড দেখুন"></button></div>
       </div>
       <label class="agree"><input type="checkbox" id="agree"> <span>আমি শর্তাবলী এবং গোপনীয়তা নীতিমালার সাথে একমত।</span></label>
       <button type="submit" class="btn btn-green" style="width:100%;padding:14px">একাউন্ট তৈরি করুন ও এগিয়ে যান</button>
@@ -611,7 +780,7 @@
       </div>
       <div class="field">
         <label for="loginPass">পাসওয়ার্ড</label>
-        <input id="loginPass" type="password" placeholder="আপনার পাসওয়ার্ড" autocomplete="current-password">
+        <div class="pw-wrap"><input id="loginPass" type="password" placeholder="আপনার পাসওয়ার্ড" autocomplete="current-password"><button type="button" class="eye-btn" data-for="loginPass" aria-label="পাসওয়ার্ড দেখুন"></button></div>
       </div>
       <button type="submit" class="btn btn-green" style="width:100%;padding:14px">লগইন করুন</button>
       <p class="switch">একাউন্ট নেই? <a id="showRegister">রেজিস্ট্রেশন করুন</a></p>
@@ -622,21 +791,22 @@
 <footer>
   <div class="f-logo">আমার লোন</div>
   <div class="f-tag">সহজ শর্তে নিরাপদ ও দ্রুত অনলাইন লোন সেবা</div>
-  <div class="contact-card">
-    <h4>🎧 যোগাযোগ ও গ্রাহক সেবা</h4>
+  <div class="contact-card" id="contactCard">
+    <h4>🎧 কন্টাক্ট ইনফরমেশন ও গ্রাহক সেবা (Support)</h4>
     <ul>
       <li>📞 <b>হেল্পলাইন:</b> +8809388880000 (২৪ ঘণ্টা, ৭ দিন)</li>
       <li>✉️ <b>সাপোর্ট ইমেইল:</b> <a href="mailto:support@amarloanbd.com">support@amarloanbd.com</a></li>
-      <li>📍 <b>অফিস ঠিকানা:</b> হাউস ১৩৫০, রোড ২২, গুলশান-১, ঢাকা-১২১২</li>
-      <li>🛡️ <span style="color:#0a7a38;font-weight:600">এসএসএল সুরক্ষিত ও ২৪/৭ নিরাপদ সেবা সহায়তা</span></li>
+      <li>📍 <b>অফিস ঠিকানা:</b> হাউস ১৩২০, রোড ১২, গুলশান-১, ঢাকা-১২১২</li>
+      <li>🛡️ <span style="color:#0a7a38;font-weight:600">এসএসএল সুরক্ষিত ও ২৪/৭ নিরাপদ লেনদেন সহায়তা</span></li>
     </ul>
     <div class="contact-btns">
-      <a class="btn btn-wa" href="https://wa.me/8809388880000" target="_blank" rel="noopener">💬 হোয়াটসঅ্যাপ সাপোর্ট</a>
-      <a class="btn btn-care" href="tel:+8809388880000">🎧 কাস্টমার কেয়ার</a>
+      <a class="btn btn-wa" href="https://wa.me/8809388880000" target="_blank" rel="noopener"><span style="font-size:19px">💬</span>হোয়াটসঅ্যাপ সাপোর্ট</a>
+      <button type="button" class="btn btn-care js-care"><span style="font-size:19px">🎧</span>কাস্টমার কেয়ার</button>
+      <button type="button" class="btn btn-care js-license"><span style="font-size:19px">🖼️</span>লাইসেন্স ও গ্যালারি</button>
     </div>
   </div>
   <div class="f-links">
-    <a href="#register">যোগাযোগ</a><span>|</span><a href="#">প্রাইভেসি পলিসি</a><span>|</span><a href="#">শর্তাবলী</a>
+    <a href="#contactCard">যোগাযোগ</a><span>|</span><a href="#" id="linkPrivacy">প্রাইভেসি পলিসি</a><span>|</span><a href="#" id="linkTerms">শর্তাবলী</a>
   </div>
   <div class="copy">© ২০২৬ আমার লোন (amarloanbd.com) — সর্বস্বত্ব সংরক্ষিত ও ১০০% সুরক্ষিত।</div>
 </footer>
@@ -672,7 +842,7 @@
           <h2>স্বাগতম <span id="dashName">—</span></h2>
           <div class="uid">ইউজার আইডি: <span id="dashUid">—</span></div>
         </div>
-        <div class="user-av" aria-hidden="true"><svg width="46" height="46" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 20.5c.8-3.9 4.3-6 8.5-6s7.7 2.1 8.5 6"/></svg></div>
+        <div class="user-av" aria-hidden="true"><img class="js-av-img hidden" alt=""><span class="js-av-fallback"><svg width="46" height="46" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 20.5c.8-3.9 4.3-6 8.5-6s7.7 2.1 8.5 6"/></svg></span></div>
       </div>
       <button class="balance-btn" id="balanceBtn"><span class="tk">৳</span><span id="balanceLabel">ব্যালেন্স দেখুন</span></button>
 
@@ -705,16 +875,10 @@
       </div>
 
       <h3 class="sec-h">লাইভ লোন ও গ্রাহক মতামত</h3>
-      <div class="feed-list">
-        <div class="feed-item"><span class="f-ic">🟢</span><span>কুমিল্লা থেকে একজন গ্রাহকের <b>ব্যক্তিগত লোন</b> অনুমোদিত হয়েছে — <b>৳৫০,০০০</b></span></div>
-        <div class="feed-item"><span class="f-ic">⭐</span><span>"খুবই দ্রুত লোন পেয়েছি, কোনো ঝামেলা ছাড়াই আমার ব্যবসা বড় করতে পেরেছি। ধন্যবাদ!" — <b>রোকসানা বেগম, গৃহিণী</b></span></div>
-        <div class="feed-item"><span class="f-ic">🟢</span><span>ঢাকা থেকে একজন গ্রাহকের <b>বিজনেস লোন</b> অনুমোদিত হয়েছে — <b>৳২,০০,০০০</b></span></div>
-        <div class="feed-item"><span class="f-ic">⭐</span><span>"কোনো লুকানো চার্জ নেই, এটাই সবচেয়ে ভালো লেগেছে। সার্ভিস অনেক ফাস্ট!" — <b>মোঃ হাসান, কৃষক</b></span></div>
-        <div class="feed-item"><span class="f-ic">🟢</span><span>চট্টগ্রাম থেকে একজন গ্রাহকের <b>হোম লোন</b> অনুমোদিত হয়েছে — <b>৳৩,০০,০০০</b></span></div>
-      </div>
+      <div class="live-feed" id="liveFeed" aria-live="off"></div>
 
       <h3 class="sec-h">সক্রিয় লোনসমূহ</h3>
-      <div class="dash-box" id="dashActiveLoans"><p>আপনার কোনো সক্রিয় লোন নেই।</p></div>
+      <div class="dash-box" id="dashActiveLoans"><div style="text-align:center;padding:10px 4px"><div style="font-size:34px" aria-hidden="true">🛡️</div><p style="margin-top:10px">আপনার বর্তমানে কোনো সক্রিয় লোন নেই। আপনার যেকোনো প্রয়োজনে সহজ শর্তে লোনের জন্য আবেদন করুন।</p><button class="btn btn-navy" style="width:auto;margin-top:14px;padding:12px 24px" data-nav="apply">নতুন লোন আবেদন</button></div></div>
 
       <h3 class="sec-h">সাম্প্রতিক লেনদেন</h3>
       <div class="dash-box" id="dashRecentTxns"><p>এখনো কোনো লেনদেন হয়নি।</p></div>
@@ -932,8 +1096,8 @@
           <div id="wdFormWrap">
             <div class="form-msg" id="wdMsg" style="margin-top:16px"></div>
             <p class="lbl" style="margin-top:16px">উত্তোলনের মাধ্যম বেছে নিন:</p>
-            <button type="button" class="pay-method selected" data-wm="bkash"><span class="pm-logo" style="background:#e2136e">bKash</span><span style="flex:1"><b>বিকাশ (bKash)</b><span>আপনার পার্সোনাল নম্বরে উত্তোলন</span></span><span class="pm-arrow">›</span></button>
-            <button type="button" class="pay-method" data-wm="nagad"><span class="pm-logo" style="background:#ee4023">Nagad</span><span style="flex:1"><b>নগদ (Nagad)</b><span>আপনার পার্সোনাল নম্বরে উত্তোলন</span></span><span class="pm-arrow">›</span></button>
+            <button type="button" class="pay-method selected" data-wm="bkash"><span class="pm-logo" data-logo="bkash"></span><span style="flex:1"><b>বিকাশ (bKash)</b><span>আপনার পার্সোনাল নম্বরে উত্তোলন</span></span><span class="pm-arrow">›</span></button>
+            <button type="button" class="pay-method" data-wm="nagad"><span class="pm-logo" data-logo="nagad"></span><span style="flex:1"><b>নগদ (Nagad)</b><span>আপনার পার্সোনাল নম্বরে উত্তোলন</span></span><span class="pm-arrow">›</span></button>
             <div style="margin-top:16px">
               <label class="fld-lbl" for="wdNumber" id="wdNumberLbl">আপনার বিকাশ পার্সোনাল নম্বর</label>
               <input class="wd-input" id="wdNumber" type="tel" inputmode="numeric" maxlength="11" placeholder="01XXXXXXXXX" autocomplete="tel">
@@ -964,25 +1128,91 @@
 
     <!-- ===== Profile ===== -->
     <section class="app-page" id="page-profile">
-      <h3 class="sec-h" style="margin-top:4px">প্রোফাইল</h3>
+      <div class="apply-head">
+        <button class="back-arrow" id="profBack" aria-label="পেছনে যান"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <h2>প্রোফাইল সেটিংস</h2>
+      </div>
       <div class="profile-card">
-        <div class="profile-top">
-          <div class="user-av" aria-hidden="true"><svg width="38" height="38" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 20.5c.8-3.9 4.3-6 8.5-6s7.7 2.1 8.5 6"/></svg></div>
-          <div>
+        <div class="prof-head">
+          <div class="prof-av-col">
+            <button type="button" class="prof-av" id="profAvBtn" aria-label="ছবি পরিবর্তন করুন">
+              <img class="js-av-img hidden" id="profPhoto" alt="প্রোফাইল ছবি">
+              <span class="js-av-fallback prof-av-fallback" aria-hidden="true"><svg width="62" height="62" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 20.5c.8-3.9 4.3-6 8.5-6s7.7 2.1 8.5 6"/></svg></span>
+              <span class="cam-badge" aria-hidden="true">📷</span>
+            </button>
+            <button type="button" class="change-photo" id="changePhotoBtn">ছবি পরিবর্তন করুন</button>
+          </div>
+          <div class="prof-head-info">
             <h3 id="profName">—</h3>
-            <small>ইউজার আইডি: <span id="profUid">—</span></small>
+            <p>সদস্যপদ: <span id="profSince">—</span> থেকে</p>
+            <p>ইউজার আইডি: <span id="profUid">—</span></p>
           </div>
         </div>
-        <div class="prow"><span>পূর্ণ নাম</span><b id="profName2">—</b></div>
-        <div class="prow"><span>ইউজার আইডি (মোবাইল)</span><b id="profUid2">—</b></div>
-        <div class="prow"><span>পেশা</span><b id="profJob">—</b></div>
-        <div class="prow"><span>লোন লিমিট</span><b>৳৫,০০,০০০</b></div>
+      </div>
+
+      <div class="profile-card" style="margin-top:16px">
+        <div class="card-head"><h3>ব্যক্তিগত তথ্য</h3><button type="button" class="edit-btn" id="profEditBtn">✎ এডিট</button></div>
+        <div class="form-msg" id="profMsg"></div>
+        <div class="pf-row"><label for="pfName">পূর্ণ নাম</label><input class="pf-input" id="pfName" type="text" readonly autocomplete="name"></div>
+        <div class="pf-row"><label>মোবাইল নম্বর</label><span class="pf-input"><span id="pfMobile">—</span><span class="verified-tick" title="ভেরিফাইড">✓</span></span></div>
+        <div class="pf-row"><label for="pfEmail">ইমেইল ঠিকানা</label><input class="pf-input" id="pfEmail" type="email" placeholder="example@email.com" readonly autocomplete="email"></div>
+        <div class="pf-row"><label for="pfNid">জাতীয় পরিচয়পত্র (NID)</label><input class="pf-input" id="pfNid" type="text" inputmode="numeric" placeholder="এনআইডি নম্বর দিন" readonly></div>
+        <div class="pf-row"><label for="pfAddress">বর্তমান ঠিকানা</label><input class="pf-input" id="pfAddress" type="text" placeholder="আপনার বর্তমান ঠিকানা" readonly autocomplete="street-address"></div>
+        <div class="pf-row"><label for="pfJob">পেশা / কর্মস্থল</label><input class="pf-input" id="pfJob" type="text" placeholder="পেশা / কর্মস্থল" readonly></div>
+        <p class="doc-note" style="margin-top:6px">মোবাইল নম্বরটি ভেরিফাইড ও লক করা — এটি পরিবর্তন করা যাবে না।</p>
+      </div>
+
+      <div class="profile-card" style="margin-top:16px">
+        <div class="card-head"><h3>অ্যাকাউন্ট ও লোন স্ট্যাটাস</h3></div>
+        <div class="prow"><span>ব্যাংক অ্যাকাউন্ট</span><b>সোনালী ব্যাংক লিমিটেড<br><small style="color:var(--muted);font-weight:600">(হিসাব নং: যুক্ত করুন)</small></b></div>
+        <div class="prow"><span>বর্তমান লোন লিমিট</span><b style="font-size:17px">৳ ৫,০০,০০০</b></div>
+        <div id="profLoanRows" class="hidden">
+          <div class="prow"><span>চলমান লোন</span><b id="psType">—</b></div>
+          <div class="prow"><span>লোনের পরিমাণ</span><b id="psAmount">—</b></div>
+          <div class="prow"><span>মাসিক কিস্তি</span><b id="psEmi">—</b></div>
+          <div class="prow"><span>বকেয়া / মোট পরিশোধযোগ্য</span><b id="psDue">—</b></div>
+        </div>
+        <div id="profNoLoan" class="prof-noloan">
+          <p>আপনার বর্তমানে কোনো সক্রিয় লোন নেই।</p>
+          <button class="btn btn-navy" style="width:auto;padding:11px 22px" data-nav="apply">নতুন লোন আবেদন</button>
+        </div>
         <div class="prow" style="display:block">
-          <div style="display:flex;justify-content:space-between"><span>ক্রেডিট স্কোর</span><b>৭৫০ / ১০০০</b></div>
-          <div class="score-track"><div class="score-fill"></div></div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><span>ক্রেডিট স্কোর</span><b><span style="color:#0a7a38" aria-hidden="true">↗</span> ৭৫০</b></div>
+          <div class="score-track"><div class="score-fill" style="background:#31536e"></div></div>
         </div>
       </div>
+
+      <div class="prof-actions">
+        <button type="button" class="pw-link" id="pwChangeLink">পাসওয়ার্ড পরিবর্তন করুন</button>
+        <button type="button" class="btn btn-navy save-btn" id="profSaveBtn">তথ্য পরিবর্তন সেভ করুন</button>
+      </div>
       <button class="btn" id="logoutBtn" style="width:100%;margin-top:18px;padding:14px;background:#fdecec;color:#b02a2a;border:1.5px solid #f3b8b8">লগআউট করুন</button>
+    </section>
+
+    <!-- ===== Settings ===== -->
+    <section class="app-page" id="page-settings">
+      <div class="apply-head">
+        <button class="back-arrow" id="setBack" aria-label="পেছনে যান"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <h2>সেটিংস ও নিরাপত্তা</h2>
+      </div>
+      <h3 class="sec-h" style="margin-top:6px">নিরাপত্তা সেটিংস</h3>
+      <div class="profile-card set-card">
+        <button type="button" class="set-row" id="setPwRow"><span class="set-ic">🔒</span><span style="flex:1">পাসওয়ার্ড পরিবর্তন</span><span class="dm-arrow">›</span></button>
+        <div class="set-row"><span class="set-ic">🔐</span><span style="flex:1">বায়োমেট্রিক লগইন (ফিঙ্গারপ্রিন্ট/ফেস)</span><label class="tgl"><input type="checkbox" id="tglBio" aria-label="বায়োমেট্রিক লগইন"><span class="tr"></span></label></div>
+        <div class="set-row"><span class="set-ic">🛡️</span><span style="flex:1">দ্বি-স্তর বিশিষ্ট যাচাইকরণ (2FA)</span><label class="tgl"><input type="checkbox" id="tgl2fa" aria-label="দ্বি-স্তর বিশিষ্ট যাচাইকরণ"><span class="tr"></span></label></div>
+      </div>
+      <h3 class="sec-h">অ্যাকাউন্ট সেটিংস</h3>
+      <div class="profile-card set-card">
+        <div class="set-row"><span class="set-ic">🌙</span><span style="flex:1">ডার্ক মোড (Dark Mode)</span><label class="tgl"><input type="checkbox" id="tglDark" aria-label="ডার্ক মোড"><span class="tr"></span></label></div>
+        <div class="set-row"><span class="set-ic">🔔</span><span style="flex:1">নোটিফিকেশন নিয়ন্ত্রণ</span><label class="tgl"><input type="checkbox" id="tglNotif" checked aria-label="নোটিফিকেশন নিয়ন্ত্রণ"><span class="tr"></span></label></div>
+        <div class="set-row"><span class="set-ic">🌐</span><span style="flex:1">ভাষা (Language)</span><span class="lang-badge">বাংলা</span></div>
+        <div class="set-row"><span class="set-ic">📱</span><span style="flex:1">অ্যাক্টিভ ডিভাইসসমূহ</span><span style="color:var(--muted);font-weight:600;font-size:14px">১টি ডিভাইস সক্রিয়</span></div>
+      </div>
+      <h3 class="sec-h">প্রাইভেসি ও অন্যান্য</h3>
+      <div class="profile-card set-card">
+        <button type="button" class="set-row" id="setPrivacyRow"><span class="set-ic">📄</span><span style="flex:1">গোপনীয়তা নীতিমালা ও লাইসেন্স</span><span class="dm-arrow">›</span></button>
+      </div>
+      <div class="warn-banner">সতর্কতা: আপনার অ্যাকাউন্টের পাসওয়ার্ড বা ওটিপি কখনোই কারো সাথে শেয়ার করবেন না।</div>
     </section>
   </div>
 
@@ -997,30 +1227,148 @@
   </nav>
 
   <!-- Floating support button -->
-  <a class="support-fab" href="https://wa.me/8809388880000" target="_blank" rel="noopener" aria-label="সাপোর্টে যোগাযোগ করুন" title="সাপোর্টে যোগাযোগ করুন"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2.8" y="13" width="4.4" height="7" rx="2.2"/><rect x="16.8" y="13" width="4.4" height="7" rx="2.2"/><path d="M19.2 20a4.2 4.2 0 0 1-4.2 2.2h-2.4"/></svg></a>
+  <button type="button" class="support-fab js-care" aria-label="সাপোর্টে যোগাযোগ করুন" title="সাপোর্টে যোগাযোগ করুন"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2.8" y="13" width="4.4" height="7" rx="2.2"/><rect x="16.8" y="13" width="4.4" height="7" rx="2.2"/><path d="M19.2 20a4.2 4.2 0 0 1-4.2 2.2h-2.4"/></svg></button>
 
   <!-- Drawer -->
   <div class="drawer-overlay" id="drawerOverlay"></div>
   <aside class="drawer" id="drawer" aria-label="মেনু">
-    <div class="drawer-head">
-      <div class="user-av" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 20.5c.8-3.9 4.3-6 8.5-6s7.7 2.1 8.5 6"/></svg></div>
-      <div><b id="drawerName">—</b><small>ইউজার আইডি: <span id="drawerUid">—</span></small></div>
+    <div class="drawer-brand">
+      <span class="app-brand"><span class="logo" style="font-size:20px">আমার <span>লোন</span></span><span class="brand-sub"><span class="brand-badge">🤲</span><b>সুফল<br>ফিন্যান্স</b></span></span>
+      <button class="app-icon-btn" id="drawerClose" aria-label="মেনু বন্ধ করুন" style="font-size:21px">✕</button>
     </div>
-    <nav>
-      <button data-nav="home">🏠 হোম</button>
-      <button data-nav="apply">📝 নতুন লোন আবেদন</button>
-      <button data-nav="loans">💳 আমার লোন</button>
-      <button data-nav="withdraw">💸 টাকা উত্তোলন করুন</button>
-      <button data-nav="txns">🔁 লেনদেন</button>
-      <button data-nav="profile">👤 প্রোফাইল</button>
-      <button class="theme-toggle" style="text-align:left">🌙 থিম বদলান</button>
-    </nav>
-    <div class="drawer-foot">
-      📞 হেল্পলাইন: <a href="tel:+8809388880000">+8809388880000</a><br>
-      <button id="drawerLogout" style="margin-top:12px;background:#fdecec;color:#b02a2a;border:1.5px solid #f3b8b8;border-radius:10px;padding:10px 16px;font-weight:700;font-family:inherit;width:100%">লগআউট করুন</button>
+    <div class="drawer-scroll">
+      <button type="button" class="drawer-profile" data-nav="profile">
+        <span class="user-av" aria-hidden="true"><img class="js-av-img hidden" alt=""><span class="js-av-fallback"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 20.5c.8-3.9 4.3-6 8.5-6s7.7 2.1 8.5 6"/></svg></span></span>
+        <span style="flex:1;min-width:0"><b id="drawerName">—</b><small style="display:block">আইডি: <span id="drawerUid">—</span></small></span>
+        <span class="dm-arrow">›</span>
+      </button>
+      <p class="drawer-prof-note">প্রোফাইল দেখুন ও এডিট করুন</p>
+      <nav class="drawer-menu">
+        <button data-nav="home"><span class="dm-ic">🏠</span>ড্যাশবোর্ড<span class="dm-arrow">›</span></button>
+        <button data-nav="loans"><span class="dm-ic">💳</span>আমার লোনসমূহ<span class="dm-arrow">›</span></button>
+        <button data-nav="apply"><span class="dm-ic">➕</span>নতুন আবেদন করুন<span class="dm-arrow">›</span></button>
+        <button data-nav="txns"><span class="dm-ic">🕘</span>পেমেন্ট ও কিস্তির ইতিহাস<span class="dm-arrow">›</span></button>
+        <button data-nav="withdraw"><span class="dm-ic">💵</span>টাকা উত্তোলন করুন<span class="dm-arrow">›</span></button>
+        <button id="drawerStatement"><span class="dm-ic">⬇️</span>ডকুমেন্টস ও স্টেটমেন্ট<span class="dm-arrow">›</span></button>
+        <button data-nav="apply"><span class="dm-ic">🧮</span>লোন ক্যালকুলেটর<span class="dm-arrow">›</span></button>
+        <button data-nav="settings"><span class="dm-ic">⚙️</span>সেটিংস ও নিরাপত্তা<span class="dm-arrow">›</span></button>
+        <button id="drawerCare"><span class="dm-ic">🎧</span>গ্রাহক সেবা ও সমর্থন<span class="dm-arrow">›</span></button>
+        <button id="drawerTerms"><span class="dm-ic">ℹ️</span>শর্তাবলী ও নীতিমালা<span class="dm-arrow">›</span></button>
+        <button id="drawerLicense"><span class="dm-ic">🖼️</span>আমাদের লাইসেন্স ও সরকারি গ্যালারি<span class="dm-arrow">›</span></button>
+      </nav>
+      <div class="drawer-foot">
+        <button id="drawerLogout" style="background:#fdecec;color:#b02a2a;border:1.5px solid #f3b8b8;border-radius:10px;padding:12px 16px;font-weight:700;font-family:inherit;width:100%">লগ আউট</button>
+      </div>
     </div>
   </aside>
 </div><!-- /appWrap -->
+
+<!-- Terms overlay -->
+<div class="terms-overlay" id="termsOverlay" role="dialog" aria-label="শর্তাবলী ও নীতিমালা">
+  <div class="terms-in">
+    <div class="terms-head">
+      <button class="back-arrow" id="termsClose" aria-label="পেছনে যান"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <h2>শর্তাবলী ও নীতিমালা</h2>
+    </div>
+    <div class="terms-card">
+      <div class="t-brand">
+        <span class="brand-badge" style="width:52px;height:52px;font-size:24px">🏦</span>
+        <div><h3>আমার লোন | সুফল ফিন্যান্স</h3><p>লাইসেন্স নং: ১০৩১৫৮২০৬৬</p></div>
+      </div>
+      <p style="margin-top:16px">আমার লোন | সুফল ফিন্যান্স (amarloanbd.com)<br>আর্থিক প্রতিষ্ঠান লাইসেন্স নং: ১০৩১৫৮২০৬৬</p>
+      <h4>আমাদের সম্পর্কে:</h4>
+      <p>আমার লোন (amarloanbd.com) একটি আধুনিক, নির্ভরযোগ্য এবং দ্রুত অনলাইন লোন সেবাদানকারী প্রতিষ্ঠান। সহজ শর্তে, স্বচ্ছ প্রক্রিয়ায় এবং ন্যূনতম সময়ের মধ্যে দেশের সাধারণ মানুষ, চাকরিজীবী, ব্যবসায়ী ও ক্ষুদ্র উদ্যোক্তাদের আর্থিক সহায়তা প্রদান করাই আমাদের মূল লক্ষ্য।</p>
+
+      <div class="t-sec"><h4>১. সেবার শর্তাবলী (Terms &amp; Conditions)</h4></div>
+      <h5>১.১ যোগ্যতা ও অ্যাকাউন্ট তৈরি:</h5>
+      <p>• আবেদনকারীকে অবশ্যই বাংলাদেশের স্থায়ী নাগরিক এবং প্রাপ্তবয়স্ক (সর্বনিম্ন ১৮ বছর বয়সী) হতে হবে।</p>
+      <p>• অ্যাকাউন্ট তৈরির সময় আবেদনকারীর আসল নাম, সচল ১১ ডিজিটের মোবাইল নম্বর, সঠিক পেশা এবং গোপন পাসওয়ার্ড প্রদান করতে হবে। ভুল বা অসম্পূর্ণ তথ্য দিলে অ্যাকাউন্ট বাতিল বলে গণ্য হতে পারে।</p>
+      <h5>১.২ নথিপত্র ও তথ্য যাচাই:</h5>
+      <p>• লোন আবেদনের সময় আবেদনকারীর জাতীয় পরিচয়পত্রের (NID) সামনের ও পেছনের স্পষ্ট ছবি এবং সদ্য তোলা নিজস্ব ছবি (Selfie) আপলোড করা বাধ্যতামূলক।</p>
+      <p>• কোনো প্রকার ভুয়া, অস্পষ্ট বা অন্য ব্যক্তির নথিপত্র ব্যবহার করলে আবেদন তাৎক্ষণিকভাবে বাতিল করার সম্পূর্ণ অধিকার কর্তৃপক্ষ সংরক্ষণ করে।</p>
+      <h5>১.৩ লোন অনুমোদন, ব্যাংক ফি ও সঞ্চয় নীতি:</h5>
+      <p>• লোন আবেদনের পরিমাণ, মেয়াদ ও নির্বাচিত ব্যাংক/মাধ্যমের সুদের হার অনুযায়ী মাসিক কিস্তি নির্ধারিত হবে।</p>
+      <p>• আবেদন প্রক্রিয়াকরণ ও চূড়ান্ত অনুমোদনের জন্য নির্ধারিত বাংলাদেশ ব্যাংক কর্তৃক রিফান্ডেবল ফি এবং উত্তোলনের সময় প্রয়োজনীয় সঞ্চয় আমানত শুধুমাত্র অ্যাপে/ওয়েবসাইটে প্রদর্শিত নির্ধারিত পেমেন্ট নম্বরে (বিকাশ, নগদ বা রকেট) পরিশোধ করতে হবে।</p>
+      <p>• সঠিক ট্রানজেকশন আইডি (TrxID), প্রেরক নম্বর এবং পেমেন্টের স্পষ্ট স্ক্রিনশট জমা দেওয়ার পর আমাদের প্রতিনিধি ৫–৩০ মিনিটের মধ্যে তা যাচাই করে পরবর্তী পদক্ষেপ গ্রহণ করবেন।</p>
+      <p>• ভুয়া TrxID, এডিট করা ছবি বা একই পেমেন্ট স্ক্রিনশট একাধিকবার ব্যবহার করার চেষ্টা করলে আবেদন বাতিল ও অ্যাকাউন্ট সাময়িক বা স্থায়ীভাবে স্থগিত করা হতে পারে।</p>
+      <h5>১.৪ মাসিক কিস্তি (EMI) পরিশোধ:</h5>
+      <p>• অনুমোদিত লোন গ্রহণের পর নির্ধারিত তারিখ অনুযায়ী নিয়মিত মাসিক কিস্তি পরিশোধ করতে হবে।</p>
+      <p>• সময়মতো কিস্তি পরিশোধ করলে গ্রাহকের ক্রেডিট স্কোর বৃদ্ধি পায় এবং ভবিষ্যতে আরও বড় অঙ্কের লোন পাওয়ার সুযোগ তৈরি হয়।</p>
+      <h5>১.৫ অ্যাকাউন্টের নিরাপত্তা ও দায়বদ্ধতা:</h5>
+      <p>• আপনার অ্যাকাউন্টের পাসওয়ার্ড, পিন বা ব্যক্তিগত কোনো তথ্য কখনোই অন্য কারো সাথে শেয়ার করবেন না।</p>
+      <p>• আমাদের কোনো প্রতিনিধি কখনোই আপনার পাসওয়ার্ড বা ওটিপি (OTP) জানতে চাইবে না। ব্যক্তিগত অসতর্কতার কারণে কোনো ক্ষতি হলে কর্তৃপক্ষ দায়ী থাকবে না।</p>
+      <h5>১.৬ নীতিমালা পরিবর্তনের অধিকার:</h5>
+      <p>• সেবার মান উন্নয়ন ও প্রয়োজনীয় নিয়মকানুন মেনে চলার স্বার্থে আমার লোন (amarloanbd.com) কর্তৃপক্ষ যেকোনো সময় এই শর্তাবলী ও নীতিমালা পরিমার্জন বা হালনাগাদ করার অধিকার সংরক্ষণ করে।</p>
+
+      <div class="t-sec"><h4>২. গোপনীয়তা নীতিমালা (Privacy Policy)</h4></div>
+      <h5>২.১ তথ্য সংগ্রহ:</h5>
+      <p>আপনাকে দ্রুত ও নিরাপদ লোন সেবা দেওয়ার জন্য আমরা আপনার নাম, মোবাইল নম্বর, পেশা, ঠিকানা, জাতীয় পরিচয়পত্রের তথ্য ও ছবি, সেলফি, পেমেন্ট স্ক্রিনশট এবং টাকা গ্রহণের ব্যাংক বা মোবাইল ব্যাংকিং অ্যাকাউন্টের তথ্য সংগ্রহ করি।</p>
+      <h5>২.২ তথ্যের ব্যবহার:</h5>
+      <p>আপনার প্রদানকৃত সকল তথ্য শুধুমাত্র নিচের উদ্দেশ্যে ব্যবহৃত হয়:</p>
+      <p>• গ্রাহকের পরিচয় ও কাগজপত্রের সত্যতা যাচাই করা।</p>
+      <p>• লোন অনুমোদন, টাকা উত্তোলন ও মাসিক কিস্তির হিসাব পরিচালনা করা।</p>
+      <p>• গ্রাহকের ইনবক্স, এসএমএস বা হোয়াটসঅ্যাপের মাধ্যমে জরুরি আপডেট ও সাপোর্ট প্রদান করা।</p>
+      <h5>২.৩ তথ্যের সুরক্ষা:</h5>
+      <p>গ্রাহকদের প্রদানকৃত এনআইডি ও ব্যক্তিগত সকল তথ্য আধুনিক এনক্রিপ্টেড ব্যবস্থায় নিরাপদ ও সুরক্ষিত রাখা হয়। কোনো অবস্থাতেই গ্রাহকের ব্যক্তিগত তথ্য কোনো অননুমোদিত তৃতীয় পক্ষের কাছে বিক্রি, ভাড়া বা হস্তান্তর করা হয় না।</p>
+
+      <div class="t-sec"><h4>৩. যোগাযোগ ও গ্রাহক সেবা (Contact &amp; Support)</h4></div>
+      <p>যেকোনো প্রশ্ন, অভিযোগ বা সহায়তার জন্য ২৪/৭ আমাদের সাথে যোগাযোগ করুন:</p>
+      <p>• ওয়েবসাইট: amarloanbd.com</p>
+      <p>• সাপোর্ট ইমেইল: <a href="mailto:support@amarloanbd.com">support@amarloanbd.com</a></p>
+      <p>• অফিস ঠিকানা: হাউস ১৩২০, রোড ১২, গুলশান-১, ঢাকা-১২১২</p>
+    </div>
+  </div>
+</div>
+
+<!-- Password change modal -->
+<div class="modal-overlay" id="pwOverlay">
+  <div class="modal pw-modal">
+    <div class="pw-head"><span class="pw-lock" aria-hidden="true">🔒</span><h3>পাসওয়ার্ড পরিবর্তন করুন</h3><button type="button" class="pw-x" id="pwClose" aria-label="বন্ধ করুন">✕</button></div>
+    <div class="form-msg" id="pwMsg"></div>
+    <div class="field"><label for="pwCur">বর্তমান পাসওয়ার্ড</label><div class="pw-wrap"><input id="pwCur" type="password" placeholder="বর্তমান পাসওয়ার্ড লিখুন" autocomplete="current-password"><button type="button" class="eye-btn" data-for="pwCur" aria-label="পাসওয়ার্ড দেখুন"></button></div></div>
+    <div class="field"><label for="pwNew">নতুন পাসওয়ার্ড</label><div class="pw-wrap"><input id="pwNew" type="password" placeholder="সর্বনিম্ন ৬ অক্ষরের পাসওয়ার্ড" autocomplete="new-password"><button type="button" class="eye-btn" data-for="pwNew" aria-label="পাসওয়ার্ড দেখুন"></button></div></div>
+    <div class="field"><label for="pwNew2">পুনরায় নতুন পাসওয়ার্ড</label><div class="pw-wrap"><input id="pwNew2" type="password" placeholder="পুনরায় পাসওয়ার্ড দিন" autocomplete="new-password"><button type="button" class="eye-btn" data-for="pwNew2" aria-label="পাসওয়ার্ড দেখুন"></button></div></div>
+    <div class="pw-actions"><button type="button" class="btn btn-back" id="pwCancel">বাতিল</button><button type="button" class="btn btn-green" id="pwUpdate">আপডেট করুন</button></div>
+  </div>
+</div>
+
+<!-- Customer care modal -->
+<div class="modal-overlay" id="careOverlay">
+  <div class="modal">
+    <div class="care-ic" aria-hidden="true">🎧</div>
+    <h3>কাস্টমার কেয়ার</h3>
+    <p>যেকোনো সমস্যা বা প্রয়োজনে আমাদের সাপোর্ট টিমের সাথে যোগাযোগ করুন।</p>
+    <div class="care-box">
+      <p>হেল্পলাইন: <a href="tel:+8809388880000">+8809388880000</a> (২৪ ঘণ্টা, ৭ দিন)</p>
+      <p>ইমেইল: <a href="mailto:support@amarloanbd.com">support@amarloanbd.com</a></p>
+    </div>
+    <a class="btn btn-wa-green" href="https://wa.me/8809388880000" target="_blank" rel="noopener" style="margin-top:16px">💬 হোয়াটসঅ্যাপে মেসেজ দিন</a>
+    <button type="button" class="btn btn-back" id="careClose" style="width:100%;margin-top:10px;padding:13px">বন্ধ করুন</button>
+  </div>
+</div>
+
+<!-- Zero balance modal -->
+<div class="modal-overlay" id="zeroOverlay">
+  <div class="modal zero-modal">
+    <div class="zero-brand">আমার লোন <span>• সুফল ফিন্যান্স</span></div>
+    <div class="zero-x" aria-hidden="true">✕</div>
+    <h3>ব্যালেন্স শূন্য!</h3>
+    <p>আপনার একাউন্টে উত্তোলন করার মতো পর্যাপ্ত ব্যালেন্স নেই। লোন অনুমোদিত (Approved) হওয়ার পর ব্যালেন্স যোগ হবে।</p>
+    <button type="button" class="btn zero-btn" id="zeroOk">ঠিক আছে</button>
+  </div>
+</div>
+
+<!-- Photo source sheet -->
+<div class="sheet-overlay" id="photoSheet">
+  <div class="sheet" role="menu" aria-label="ছবির উৎস বেছে নিন">
+    <button type="button" class="sheet-item" id="sheetLibrary"><span class="sheet-ic" aria-hidden="true">🖼️</span>Photo Library</button>
+    <button type="button" class="sheet-item" id="sheetCamera"><span class="sheet-ic" aria-hidden="true">📷</span>Take Photo</button>
+    <button type="button" class="sheet-item" id="sheetFile"><span class="sheet-ic" aria-hidden="true">📁</span>Choose File</button>
+    <button type="button" class="sheet-item" id="sheetDrive"><span class="sheet-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M9.2 4.5h5.6l5.7 9.8h-5.6Z" fill="#f9ab00"/><path d="M6.3 19.2 3.5 14.3h5.6l2.9 4.9Z" fill="#188038"/><path d="M11.9 19.2h5.7l2.9-4.9h-5.7Z" fill="#1967d2"/></svg></span>Google Drive</button>
+  </div>
+</div>
+<input type="file" id="photoInput" accept="image/*" class="hidden">
+<input type="file" id="photoCamInput" accept="image/*" capture="environment" class="hidden">
 
 <!-- Modal -->
 <div class="modal-overlay" id="modalOverlay">
@@ -1087,6 +1435,20 @@
     { id:'pubali', short:'পূবালী ব্যাংক',  name:'পূবালী ব্যাংক',           mark:'PUBALI', color:'#00703c', rate:3.35 },
     { id:'ucb',    short:'ইউসিবি ব্যাংক',  name:'ইউসিবি ব্যাংক',           mark:'UCB',   color:'#00539f', rate:3.45 }
   ];
+  var LOGOS = {
+    bkash: '<span class="blogo-in"><svg width="30" height="22" viewBox="0 0 48 32" aria-hidden="true"><path d="M4 27 L19 5 L23 13 L41 3 L31 15 L44 13 L27 29 L13 20 Z" fill="#e2136e"/><path d="M19 5 L23 13 L13 20 Z" fill="#ff6aa5"/></svg><b style="color:#e2136e">বিকাশ</b></span>',
+    nagad: '<span class="blogo-in"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#ee4023"/><path d="M12 3a9 9 0 1 0 9 9h-4.5A4.5 4.5 0 1 1 12 7.5V3Z" fill="#f6921e"/></svg><b style="color:#ee4023">নগদ</b></span>',
+    rocket: '<span class="blogo-in"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21 L21 3 L14 21 L10.5 13.5 Z" fill="#8c3494"/><path d="M10.5 13.5 L21 3 L13 10 Z" fill="#b565c4"/></svg><b style="color:#8c3494">রকেট</b></span>',
+    brac: '<span class="blogo-in"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4 L21 12 L3 20 Z" fill="#0057a8"/><path d="M3 4 L12 12 L3 20 Z" fill="#ffc72c"/></svg><span style="color:#0057a8"><b>BRAC</b><small>BANK</small></span></span>',
+    sonali: '<span class="blogo-in"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5.5" fill="#fdb913"/><path d="M12 1.5v3.5M12 19v3.5M1.5 12H5M19 12h3.5M4.2 4.2l2.5 2.5M17.3 17.3l2.5 2.5M19.8 4.2l-2.5 2.5M6.7 17.3l-2.5 2.5" stroke="#fdb913" stroke-width="2"/></svg><b style="color:#006a4e">সোনালী ব্যাংক</b></span>',
+    dbbl: '<span class="blogo-in"><span style="background:#009444;color:#fff;border-radius:6px;padding:2px 7px;font-weight:900">DB</span><b style="color:#009444">ডাচ-বাংলা</b></span>',
+    islami: '<span class="blogo-in"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a7 7 0 0 1 7 7v9H5v-9a7 7 0 0 1 7-7Z" fill="#00594f"/><rect x="10.8" y="0.5" width="2.4" height="3" fill="#00594f"/></svg><b style="color:#00594f">ইসলামী ব্যাংক</b></span>',
+    agrani: '<span class="blogo-in"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#e87722"/><path d="M12 5c3 2.5 3 6-.5 8.5C8 16 6 13 7 9.5 8.5 11 10 10 12 5Z" fill="#fff"/></svg><b style="color:#d96c06">অগ্রণী ব্যাংক</b></span>',
+    ebl: '<span class="blogo-in"><span style="background:#ffc72c;color:#111;border-radius:6px;padding:2px 8px;font-weight:900;letter-spacing:.03em">EBL</span><b style="color:#8a6d00">ইস্টার্ন ব্যাংক</b></span>',
+    city: '<span class="blogo-in"><b style="color:#ed1c24;letter-spacing:.04em">CITY</b><b style="color:#ed1c24">সিটি ব্যাংক</b></span>',
+    pubali: '<span class="blogo-in"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-9.5M12 11.5C12 7.5 9.6 5.2 5.5 4.8c.3 4.3 2.6 6.4 6.5 6.7Zm0-1.6c.3-3.3 2.4-5.1 6-5.1-.2 3.6-2.2 5.3-6 5.1Z" fill="#00703c"/></svg><b style="color:#00703c">পূবালী ব্যাংক</b></span>',
+    ucb: '<span class="blogo-in"><svg width="24" height="16" viewBox="0 0 24 16" aria-hidden="true"><path d="M1 12C6 4 12 2 23 3c-6 1.5-9 4-11 8C9 13.5 4 13.5 1 12Z" fill="#00539f"/></svg><b style="color:#00539f;letter-spacing:.03em">UCB</b></span>'
+  };
   var AMOUNTS = [5000,10000,15000,20000,25000,30000,40000,50000,70000,80000,100000,150000,200000,250000,300000,400000,500000];
   var TERMS = [
     { m:3,  label:'৩ মাস (৯০ দিন)' },
@@ -1186,7 +1548,7 @@
     el.setAttribute('data-bid', b.id);
     var hot = '';
     if (dash && BANKS.indexOf(b) < 3) hot = '<span class="hot-badge">HOT</span>';
-    el.innerHTML = hot + '<span class="blogo" style="background:' + b.color + '">' + b.mark + '</span>' +
+    el.innerHTML = hot + '<span class="blogo">' + (LOGOS[b.id] || b.mark) + '</span>' +
       (dash
         ? '<div class="bname">' + b.short + ' • ' + rateTxt(b.rate) + '</div>'
         : '<div class="bname">' + b.name + '</div><div class="brate">প্রফিট: ' + rateTxt(b.rate) + '</div>');
@@ -1227,7 +1589,7 @@
       b.type='button';
       b.className = 'pay-method' + (pm.off ? ' disabled' : '');
       b.setAttribute('data-pm', pm.id);
-      b.innerHTML = '<span class="pm-logo" style="background:' + pm.color + '">' + pm.mark + '</span><span style="flex:1"><b>' + pm.name + '</b><span>' + (pm.sub || 'সাথে সাথে পেমেন্ট করুন') + '</span></span>' + (pm.off ? '' : '<span class="pm-arrow">›</span>');
+      b.innerHTML = '<span class="pm-logo">' + (LOGOS[pm.id] || pm.mark) + '</span><span style="flex:1"><b>' + pm.name + '</b><span>' + (pm.sub || 'সাথে সাথে পেমেন্ট করুন') + '</span></span>' + (pm.off ? '' : '<span class="pm-arrow">›</span>');
       b.addEventListener('click', function(){
         if (pm.off){ showMsg($('#aMsg'), false, 'রকেট বন্ধ রয়েছে, বিকাশ ও নগদ ব্যবহার করুন।'); return; }
         openPayDetails(pm);
@@ -1335,7 +1697,7 @@
     $('#payPhase').classList.remove('hidden');
     $('#step3Title').textContent = pm.title + ' পেমেন্ট বিস্তারিত';
     $('#payIntro').textContent = 'নিচের ' + pm.short + ' নাম্বারে জামানতের টাকা ' + pm.action + ' করুন।';
-    var ic = $('#payIntroIcon'); ic.textContent = pm.mark; ic.style.background = pm.color;
+    var ic = $('#payIntroIcon'); ic.innerHTML = LOGOS[pm.id] || pm.mark; ic.style.background = '#fff';
     $('#payNumLabel').textContent = pm.numLabel;
     $('#payBadge').textContent = pm.badge;
     var numEl = $('#payNumber');
@@ -1512,6 +1874,7 @@
     var b1 = document.createElement('b'); b1.textContent = money(L.amount);
     r1.appendChild(s1); r1.appendChild(b1); da.appendChild(r1);
     renderDashTxns();
+    renderProfileLoan();
   }
   function resetApply(){
     app.docs = { front:null, back:null, selfie:null };
@@ -1530,8 +1893,13 @@
   }
 
   /* ---------- App navigation ---------- */
-  var PAGES = ['home','apply','loans','txns','profile','withdraw'];
+  var PAGES = ['home','apply','loans','txns','profile','withdraw','settings'];
   function enterAppPage(name){
+    if (name === 'withdraw' && app.balance <= 0){
+      closeDrawer();
+      $('#zeroOverlay').classList.add('on');
+      return;
+    }
     PAGES.forEach(function(p){ $('#page-' + p).classList.toggle('on', p === name); });
     if (name === 'withdraw') renderWithdrawPage();
     $all('.bnav-btn').forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-nav') === name); });
@@ -1558,7 +1926,7 @@
   });
 
   // Download statement (generated from the active loan, if any)
-  $('#qsStatement').addEventListener('click', function(){
+  function downloadStatement(){
     var L = app.activeLoan;
     if (!L){
       showModal({ icon: '🧾', title: 'স্টেটমেন্ট নেই', text: 'আপনার কোনো চলমান লোন নেই, তাই ডাউনলোড করার মতো কোনো স্টেটমেন্ট পাওয়া যায়নি।', btn: 'ঠিক আছে' });
@@ -1589,7 +1957,8 @@
     a.click();
     a.remove();
     setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
-  });
+  }
+  $('#qsStatement').addEventListener('click', downloadStatement);
 
   /* ---------- Withdraw ---------- */
   function refreshBalanceUI(){
@@ -1725,16 +2094,58 @@
   }
 
   /* ---------- Auth ---------- */
+  function persistUser(){
+    if (!app.user) return;
+    var accounts = loadAccounts();
+    accounts[app.user.mobile] = app.user;
+    saveAccounts(accounts);
+  }
+  var BN_MONTHS = ['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+  function fmtSince(u){
+    if (!u.createdAt){ u.createdAt = Date.now(); persistUser(); }
+    var d = new Date(u.createdAt);
+    return toBn(d.getDate()) + ' ' + BN_MONTHS[d.getMonth()] + ', ' + toBn(d.getFullYear());
+  }
+  function applyPhoto(){
+    var src = (app.user && app.user.photo) || '';
+    $all('.js-av-img').forEach(function(img){
+      if (src){ img.src = src; img.classList.remove('hidden'); }
+      else { img.removeAttribute('src'); img.classList.add('hidden'); }
+    });
+    $all('.js-av-fallback').forEach(function(el){ el.classList.toggle('hidden', !!src); });
+  }
+  function renderProfileLoan(){
+    var rows = $('#profLoanRows'), none = $('#profNoLoan');
+    if (!rows || !none) return;
+    var L = app.activeLoan;
+    if (L){
+      rows.classList.remove('hidden');
+      none.classList.add('hidden');
+      $('#psType').textContent = typeById(L.type).name + ' (' + L.appId + ')';
+      $('#psAmount').textContent = money(L.amount);
+      $('#psEmi').textContent = money(L.emi);
+      $('#psDue').textContent = money(L.total);
+    } else {
+      rows.classList.add('hidden');
+      none.classList.remove('hidden');
+    }
+  }
   function fillUserUI(u){
     $('#dashName').textContent = u.name;
     $('#dashUid').textContent = u.mobile;
     $('#drawerName').textContent = u.name;
     $('#drawerUid').textContent = u.mobile;
     $('#profName').textContent = u.name;
-    $('#profName2').textContent = u.name;
     $('#profUid').textContent = u.mobile;
-    $('#profUid2').textContent = u.mobile;
-    $('#profJob').textContent = u.job;
+    $('#profSince').textContent = fmtSince(u);
+    $('#pfName').value = u.name || '';
+    $('#pfMobile').textContent = u.mobile || '';
+    $('#pfEmail').value = u.email || '';
+    $('#pfNid').value = u.nid || '';
+    $('#pfAddress').value = u.address || '';
+    $('#pfJob').value = u.job || '';
+    applyPhoto();
+    renderProfileLoan();
   }
   function enterApp(u){
     app.user = u;
@@ -1776,7 +2187,7 @@
     if (!$('#agree').checked) return showMsg(msg, false, 'শর্তাবলীতে একমত হতে হবে।');
     var accounts = loadAccounts();
     if (accounts[mobile]) return showMsg(msg, false, 'এই মোবাইল নম্বর দিয়ে ইতিমধ্যে একাউন্ট তৈরি করা আছে। লগইন করুন।');
-    var user = { name:name, mobile:mobile, job:job, pass:pass };
+    var user = { name:name, mobile:mobile, job:job, pass:pass, email:'', nid:'', address:'', photo:'', createdAt: Date.now() };
     accounts[mobile] = user;
     saveAccounts(accounts);
     store.set('amarloan_session', mobile);
@@ -1836,7 +2247,219 @@
       if (dark) document.documentElement.removeAttribute('data-theme');
       else document.documentElement.setAttribute('data-theme', 'dark');
       $all('.theme-toggle').forEach(function(b){ b.textContent = b.textContent.replace(/^[🌙☀️]/, dark ? '🌙' : '☀️'); });
+      syncDarkToggle();
     });
+  });
+
+  /* ---------- Static logo slots (withdraw methods) ---------- */
+  $all('[data-logo]').forEach(function(el){ el.innerHTML = LOGOS[el.getAttribute('data-logo')] || ''; });
+  var pii = $('#payIntroIcon'); if (pii) pii.innerHTML = LOGOS.bkash;
+
+  /* ---------- Password show/hide (eye toggle) ---------- */
+  var EYE_ON = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
+  var EYE_OFF = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 4l16 16M9.9 6.2A9.8 9.8 0 0 1 12 5.8c6 0 9.5 6.2 9.5 6.2a17.6 17.6 0 0 1-3.3 3.5M6.1 8A16.9 16.9 0 0 0 2.5 12S6 18.2 12 18.2c1.2 0 2.3-.3 3.3-.7M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
+  $all('.eye-btn').forEach(function(btn){
+    btn.innerHTML = EYE_ON;
+    btn.addEventListener('click', function(){
+      var input = document.getElementById(btn.getAttribute('data-for'));
+      if (!input) return;
+      var show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      btn.innerHTML = show ? EYE_OFF : EYE_ON;
+      btn.setAttribute('aria-label', show ? 'পাসওয়ার্ড লুকান' : 'পাসওয়ার্ড দেখুন');
+      input.focus();
+    });
+  });
+
+  /* ---------- Landing reviews carousel ---------- */
+  (function(){
+    var track = $('#revTrack');
+    if (!track) return;
+    function cardW(){ var c = track.querySelector('.review'); return c ? c.offsetWidth + 14 : 320; }
+    var prev = $('#revPrev'), next = $('#revNext');
+    if (prev) prev.addEventListener('click', function(){ track.scrollBy({ left: -cardW(), behavior: 'smooth' }); });
+    if (next) next.addEventListener('click', function(){ track.scrollBy({ left: cardW(), behavior: 'smooth' }); });
+    var paused = false;
+    track.addEventListener('pointerdown', function(){ paused = true; });
+    track.addEventListener('touchstart', function(){ paused = true; }, { passive: true });
+    track.addEventListener('pointerleave', function(){ paused = false; });
+    track.addEventListener('touchend', function(){ setTimeout(function(){ paused = false; }, 4000); }, { passive: true });
+    setInterval(function(){
+      if (paused || document.hidden) return;
+      var lw = $('#landingWrap');
+      if (!lw || lw.classList.contains('hidden')) return;
+      if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 12) track.scrollTo({ left: 0, behavior: 'smooth' });
+      else track.scrollBy({ left: cardW(), behavior: 'smooth' });
+    }, 3200);
+  })();
+
+  /* ---------- Live loan & opinion feed ---------- */
+  var FEED_POOL = [
+    { name:'আশরাফুল আলম', dist:'নারায়ণগঞ্জ', emoji:'👨🏽', av:'av4', action:'প্রবাসী লোন নিয়েছেন', amount:150000, quote:'ঘরে বসেই ফোনে লোন নেওয়া সত্যিই দারুণ!' },
+    { name:'আব্দুল্লাহ আল মামুন', dist:'চট্টগ্রাম', emoji:'👨🏾', av:'av3', action:'কৃষি লোন নিয়েছেন', amount:100000, quote:'কোনো ঝামেলা ছাড়াই টাকা উত্তোলন করেছি।' },
+    { name:'রাফি আহমেদ', dist:'ময়মনসিংহ', emoji:'👨🏽', av:'av1', action:'ব্যক্তিগত লোন পেয়েছেন', amount:30000, quote:'কোনো ঝামেলা ছাড়াই টাকা উত্তোলন করেছি।' },
+    { name:'সাইফুল ইসলাম', dist:'সিলেট', emoji:'👨🏽', av:'av6', action:'বিকাশ-এ উত্তোলন করেছেন', amount:50000, quote:'ঘরে বসেই ফোনে লোন নেওয়া সত্যিই দারুণ!' },
+    { name:'নাজমুল হুদা', dist:'চট্টগ্রাম', emoji:'👨🏽', av:'av2', action:'বিজনেস লোন নিয়েছেন', amount:150000, quote:'সার্ভিস অনেক ফাস্ট, কিস্তি দেওয়াটা অনেক সহজ।' },
+    { name:'রোকসানা বেগম', dist:'কুমিল্লা', emoji:'🧕🏽', av:'av3', action:'ব্যক্তিগত লোন পেয়েছেন', amount:50000, quote:'খুবই দ্রুত লোন পেয়েছি, কোনো ঝামেলা ছাড়াই আমার ব্যবসা বড় করতে পেরেছি। ধন্যবাদ!' },
+    { name:'মোঃ হাসান', dist:'ঢাকা', emoji:'👨🏾', av:'av4', action:'কৃষি লোন নিয়েছেন', amount:200000, quote:'কোনো লুকানো চার্জ নেই, এটাই সবচেয়ে ভালো লেগেছে।' },
+    { name:'তানভীর আহমেদ', dist:'ঢাকা', emoji:'👨🏽', av:'av5', action:'বিজনেস লোন নিয়েছেন', amount:300000, quote:'আবেদন থেকে অনুমোদন — সবকিছুই অনেক সহজ ছিল।' },
+    { name:'শারমিন আক্তার', dist:'খুলনা', emoji:'👩🏽', av:'av2', action:'গৃহ লোন পেয়েছেন', amount:80000, quote:'কিস্তি দেওয়াটা অনেক সহজ, ধন্যবাদ আমার লোন।' },
+    { name:'ইমরান হোসেন', dist:'রাজশাহী', emoji:'👨🏽', av:'av1', action:'হোম লোন নিয়েছেন', amount:400000, quote:'কোনো লুকানো চার্জ নেই, সার্ভিস অনেক ফাস্ট!' },
+    { name:'ফারহানা ইয়াসমিন', dist:'বরিশাল', emoji:'🧕🏽', av:'av5', action:'শিক্ষা লোন পেয়েছেন', amount:60000, quote:'খুবই দ্রুত লোন পেয়েছি, ধন্যবাদ!' },
+    { name:'কামরুল ইসলাম', dist:'গাজীপুর', emoji:'👨🏽', av:'av6', action:'নগদ-এ উত্তোলন করেছেন', amount:100000, quote:'টাকা উত্তোলন করাটা অনেক সহজ ছিল।' }
+  ];
+  function feedCard(item, mins){
+    var card = document.createElement('div');
+    card.className = 'feed-card';
+    card.innerHTML = '<div class="feed-top"><div class="avatar ' + item.av + '">' + item.emoji + '</div><div><b>' + item.name + '</b><small>' + item.dist + ' • ' + toBn(mins) + ' মিনিট আগে</small></div><span class="verified">✓ যাচাইকৃত</span></div>' +
+      '<div class="feed-mid"><b>' + item.action + '</b><span class="amt-pill">' + money(item.amount) + '</span></div>' +
+      '<p>"' + item.quote + '"</p>';
+    return card;
+  }
+  (function(){
+    var feed = $('#liveFeed');
+    if (!feed) return;
+    [15, 10, 7].forEach(function(m, i){ feed.appendChild(feedCard(FEED_POOL[i], m)); });
+    var idx = 3;
+    setInterval(function(){
+      if (document.hidden) return;
+      var aw = $('#appWrap');
+      if (!aw || aw.classList.contains('hidden')) return;
+      var item = FEED_POOL[idx % FEED_POOL.length]; idx++;
+      feed.appendChild(feedCard(item, 1 + Math.floor(Math.random() * 3)));
+      var old = feed.children[0];
+      if (!old || feed.children.length < 2) return;
+      old.style.height = old.offsetHeight + 'px';
+      requestAnimationFrame(function(){ requestAnimationFrame(function(){
+        old.classList.add('out');
+        old.style.height = '0px'; old.style.marginBottom = '0px'; old.style.paddingTop = '0px'; old.style.paddingBottom = '0px';
+      }); });
+      setTimeout(function(){ if (old.parentNode) old.remove(); }, 720);
+    }, 3600);
+  })();
+
+  /* ---------- Profile photo ---------- */
+  function openPhotoSheet(){ $('#photoSheet').classList.add('on'); }
+  function closePhotoSheet(){ $('#photoSheet').classList.remove('on'); }
+  $('#profAvBtn').addEventListener('click', openPhotoSheet);
+  $('#changePhotoBtn').addEventListener('click', openPhotoSheet);
+  $('#photoSheet').addEventListener('click', function(e){ if (e.target === this) closePhotoSheet(); });
+  $('#sheetLibrary').addEventListener('click', function(){ closePhotoSheet(); $('#photoInput').click(); });
+  $('#sheetFile').addEventListener('click', function(){ closePhotoSheet(); $('#photoInput').click(); });
+  $('#sheetDrive').addEventListener('click', function(){ closePhotoSheet(); $('#photoInput').click(); });
+  $('#sheetCamera').addEventListener('click', function(){ closePhotoSheet(); $('#photoCamInput').click(); });
+  function handlePhotoFile(input){
+    var f = input.files && input.files[0];
+    input.value = '';
+    if (!f || !app.user) return;
+    var reader = new FileReader();
+    reader.onload = function(){
+      var img = new Image();
+      img.onload = function(){
+        var max = 256, scale = Math.min(1, max / Math.max(img.width, img.height));
+        var c = document.createElement('canvas');
+        c.width = Math.max(1, Math.round(img.width * scale));
+        c.height = Math.max(1, Math.round(img.height * scale));
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        app.user.photo = c.toDataURL('image/jpeg', 0.85);
+        persistUser();
+        applyPhoto();
+        showModal({ icon: '📸', title: 'প্রোফাইল ছবি আপডেট হয়েছে', text: 'আপনার নতুন প্রোফাইল ছবি সংরক্ষণ করা হয়েছে — ড্যাশবোর্ড ও প্রোফাইলে এখন এই ছবিটাই দেখাবে।', btn: 'ঠিক আছে' });
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(f);
+  }
+  $('#photoInput').addEventListener('change', function(){ handlePhotoFile(this); });
+  $('#photoCamInput').addEventListener('change', function(){ handlePhotoFile(this); });
+
+  /* ---------- Profile edit & save ---------- */
+  var profEditing = false;
+  var PF_FIELDS = ['pfName','pfEmail','pfNid','pfAddress','pfJob'];
+  $('#profEditBtn').addEventListener('click', function(){
+    profEditing = !profEditing;
+    PF_FIELDS.forEach(function(id){ $('#' + id).readOnly = !profEditing; });
+    this.textContent = profEditing ? '✎ এডিট চলছে...' : '✎ এডিট';
+    if (profEditing) $('#pfName').focus();
+  });
+  $('#profSaveBtn').addEventListener('click', function(){
+    if (!app.user) return;
+    var name = $('#pfName').value.trim();
+    if (!name) return showMsg($('#profMsg'), false, 'পূর্ণ নাম খালি রাখা যাবে না।');
+    app.user.name = name;
+    app.user.email = $('#pfEmail').value.trim();
+    app.user.nid = $('#pfNid').value.trim();
+    app.user.address = $('#pfAddress').value.trim();
+    var job = $('#pfJob').value.trim();
+    if (job) app.user.job = job;
+    persistUser();
+    profEditing = false;
+    PF_FIELDS.forEach(function(id){ $('#' + id).readOnly = true; });
+    $('#profEditBtn').textContent = '✎ এডিট';
+    fillUserUI(app.user);
+    showMsg($('#profMsg'), true, 'আপনার তথ্য সফলভাবে সংরক্ষণ করা হয়েছে।');
+  });
+  $('#profBack').addEventListener('click', function(){ enterAppPage('home'); });
+
+  /* ---------- Password change ---------- */
+  function openPwModal(){
+    $('#pwCur').value = ''; $('#pwNew').value = ''; $('#pwNew2').value = '';
+    showMsg($('#pwMsg'), false, '');
+    $('#pwOverlay').classList.add('on');
+  }
+  function closePwModal(){ $('#pwOverlay').classList.remove('on'); }
+  $('#pwChangeLink').addEventListener('click', openPwModal);
+  $('#setPwRow').addEventListener('click', openPwModal);
+  $('#pwClose').addEventListener('click', closePwModal);
+  $('#pwCancel').addEventListener('click', closePwModal);
+  $('#pwOverlay').addEventListener('click', function(e){ if (e.target === this) closePwModal(); });
+  $('#pwUpdate').addEventListener('click', function(){
+    if (!app.user) return;
+    var cur = $('#pwCur').value, nw = $('#pwNew').value, nw2 = $('#pwNew2').value;
+    if (cur !== app.user.pass) return showMsg($('#pwMsg'), false, 'বর্তমান পাসওয়ার্ড মিলছে না। আবার চেষ্টা করুন।');
+    if (nw.length < 6) return showMsg($('#pwMsg'), false, 'নতুন পাসওয়ার্ড সর্বনিম্ন ৬ অক্ষরের হতে হবে।');
+    if (nw !== nw2) return showMsg($('#pwMsg'), false, 'নতুন পাসওয়ার্ড দুটি মিলছে না। আবার লিখুন।');
+    app.user.pass = nw;
+    persistUser();
+    closePwModal();
+    showModal({ icon: '🔒', title: 'পাসওয়ার্ড পরিবর্তন হয়েছে', text: 'আপনার পাসওয়ার্ড সফলভাবে আপডেট হয়েছে। পরের বার লগইনের সময় নতুন পাসওয়ার্ডটাই ব্যবহার করতে হবে — পুরনো পাসওয়ার্ড আর চলবে না।', btn: 'ঠিক আছে' });
+  });
+
+  /* ---------- Care / terms / license / zero-balance ---------- */
+  function openCare(){ $('#careOverlay').classList.add('on'); }
+  function closeCare(){ $('#careOverlay').classList.remove('on'); }
+  $all('.js-care').forEach(function(el){ el.addEventListener('click', function(e){ e.preventDefault(); closeDrawer(); openCare(); }); });
+  var dCare = $('#drawerCare'); if (dCare) dCare.addEventListener('click', function(){ closeDrawer(); openCare(); });
+  $('#careClose').addEventListener('click', closeCare);
+  $('#careOverlay').addEventListener('click', function(e){ if (e.target === this) closeCare(); });
+  function openTerms(){ $('#termsOverlay').classList.add('on'); }
+  function closeTerms(){ $('#termsOverlay').classList.remove('on'); }
+  $('#termsClose').addEventListener('click', closeTerms);
+  var dTerms = $('#drawerTerms'); if (dTerms) dTerms.addEventListener('click', function(){ closeDrawer(); openTerms(); });
+  var sPriv = $('#setPrivacyRow'); if (sPriv) sPriv.addEventListener('click', openTerms);
+  var lTerms = $('#linkTerms'); if (lTerms) lTerms.addEventListener('click', function(e){ e.preventDefault(); openTerms(); });
+  var lPriv = $('#linkPrivacy'); if (lPriv) lPriv.addEventListener('click', function(e){ e.preventDefault(); openTerms(); });
+  function openLicense(){
+    showModal({ icon: '🏦', title: 'আমাদের লাইসেন্স ও সরকারি গ্যালারি', text: 'আমার লোন | সুফল ফিন্যান্স — বাংলাদেশ ব্যাংক কর্তৃক নিবন্ধিত ও অনুমোদিত আর্থিক প্রতিষ্ঠান। লাইসেন্স নং: ১০৩১৫৮২০৬৬। অফিস ঠিকানা: হাউস ১৩২০, রোড ১২, গুলশান-১, ঢাকা-১২১২।', btn: 'ঠিক আছে' });
+  }
+  $all('.js-license').forEach(function(el){ el.addEventListener('click', function(){ closeDrawer(); openLicense(); }); });
+  var dLic = $('#drawerLicense'); if (dLic) dLic.addEventListener('click', function(){ closeDrawer(); openLicense(); });
+  var dStmt = $('#drawerStatement'); if (dStmt) dStmt.addEventListener('click', function(){ closeDrawer(); downloadStatement(); });
+  $('#zeroOk').addEventListener('click', function(){ $('#zeroOverlay').classList.remove('on'); });
+  $('#zeroOverlay').addEventListener('click', function(e){ if (e.target === this) this.classList.remove('on'); });
+  $('#drawerClose').addEventListener('click', closeDrawer);
+  $('#setBack').addEventListener('click', function(){ enterAppPage('home'); });
+
+  /* ---------- Settings toggles ---------- */
+  function syncDarkToggle(){
+    var t = $('#tglDark');
+    if (t) t.checked = document.documentElement.getAttribute('data-theme') === 'dark';
+  }
+  var tglDarkEl = $('#tglDark');
+  if (tglDarkEl) tglDarkEl.addEventListener('change', function(){
+    if (this.checked) document.documentElement.setAttribute('data-theme', 'dark');
+    else document.documentElement.removeAttribute('data-theme');
+    $all('.theme-toggle').forEach(function(b){ b.textContent = b.textContent.replace(/^[🌙☀️]/, tglDarkEl.checked ? '☀️' : '🌙'); });
   });
 
   /* ---------- Init ---------- */
